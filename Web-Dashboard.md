@@ -1,0 +1,43 @@
+# Web dashboard
+
+The dashboard provides server status and administrative controls. Enable it with `TMOD_WEB_ENABLED=1`; first-run setup uses a one-time code from container logs. See [Getting started](Getting-Started).
+
+## Access and credentials
+
+The supplied Compose deployment exposes the dashboard at [http://localhost:8080](http://localhost:8080) on the Docker host. Use your admin token to sign in. Tokens must contain 8–256 non-whitespace ASCII characters; the container stores an Argon2id hash, by default at `/data/admin/token.argon2`.
+
+`TMOD_WEB_TOKEN_FILE` optionally selects an existing hash file inside the container. It must contain an Argon2id hash, not a plaintext token, and requires a matching mount when supplied externally.
+
+Remote access is covered in [Networking and access](Networking-and-Access).
+
+## Dashboard sections
+
+| Section | Purpose |
+| --- | --- |
+| Overview | Read server health, world, players, mods, and pending-action summaries |
+| Players | Refresh player information, announce messages, and review kick or ban actions |
+| Worlds | Inspect saved worlds and stage world creation or switching |
+| Backups & recovery | Create backups, preview and restore archives, and inspect recovery state |
+| Configuration | Edit supported settings in web mode |
+| Workshop | Look up mods and collections and stage mod selections |
+| Playthroughs | Save and load a world with its mod and world/Journey selections |
+| Mod profiles | Save and load named mod selections |
+| Interactive console | Read game output and send server commands |
+
+## Understand the settings workflow
+
+Set `TMOD_CONFIG_SOURCE=web` to edit managed settings and load selections. `env` mode still allows monitoring, console, and backup controls.
+
+1. Edit a value or select a world/mod selection.
+2. Save or stage the changes. Unsaved edits have not yet been stored.
+3. Review the saved draft. Saved-but-not-applied settings are not the running settings.
+4. Use **Review & apply** or the page's review-and-restart control.
+5. Follow progress until the game returns to a healthy state.
+
+Applying changes restarts the game and disconnects players. The attention banner highlights pending work or recovery issues. If another session changed settings, refresh and review the current draft before trying again.
+
+## Player and console actions
+
+Refresh Players before acting on a player. A message such as “Kick command sent” confirms delivery of the command; check subsequent activity and player state for the result.
+
+The interactive console sends native game-server commands. A save writes the live world but does not create a backup archive. Use [Backups and recovery](Backups-and-Recovery) for a recoverable archive.

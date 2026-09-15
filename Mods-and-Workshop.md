@@ -1,0 +1,36 @@
+# Mods and Workshop
+
+## Choose mods
+
+`TMOD_MODS` accepts comma-separated Workshop item IDs and collections prefixed with `collection:`. For example, the format is `ITEM_ID,collection:COLLECTION_ID`; replace these placeholders with numeric Workshop IDs.
+
+In web mode, use **Workshop** to look up an item URL or ID, review the selection, and stage changes. Review and apply the draft to restart the game with the chosen mods. In environment mode, edit `TMOD_MODS` in `.env` and recreate the container with `docker compose up -d`.
+
+Removing an entry disables it on managed startup while retaining cached downloads. Check the dashboard and startup logs for the mods actually loaded.
+
+## Lookup versus search
+
+- URL and ID lookup does not require a Steam API key.
+- Workshop catalog search requires a Steam API key.
+- Saving and loading mod profiles does not require a key.
+
+For search, set `TMOD_WORKSHOP_KEY_FILE` to the key file's path inside the container and enable the corresponding read-only mount in Compose. The supplied example uses `/run/secrets/steam-api-key`. Recreate the container after changing mounts or environment settings.
+
+## Download behavior
+
+| Setting | Default | Meaning |
+| --- | --- | --- |
+| `TMOD_MOD_OFFLINE_POLICY` | `use-cache` | Allow available cached mods when Steam cannot be reached |
+| `TMOD_DOWNLOAD_RETRIES` | `3` | Download attempts for transient failures |
+| `TMOD_DOWNLOAD_RETRY_DELAY` | `10` | Seconds between attempts |
+| `TMOD_COLLECTION_MAX_ITEMS` | `1000` | Maximum expanded collection items |
+
+Use `strict` for the offline policy to fail startup when required update/download checks fail. Cache mode cannot supply a mod that has never been downloaded successfully.
+
+Linux AMD64 uses SteamCMD for Workshop downloads; Linux ARM64 uses native DepotDownloader. The image selects the architecture-appropriate tooling.
+
+## Mod profiles
+
+Open **Mod profiles** to save a named running or saved-draft mod selection. Load a profile into the draft in web mode, then review and apply it. Review confirmation prompts before replacing or deleting a profile.
+
+Profiles contain mod selections, not worlds or world settings, and do not pin mod versions. Use [Playthroughs](Worlds-and-Playthroughs) to pair selections with a world and [backups](Backups-and-Recovery) to preserve data before changing a mod pack.
