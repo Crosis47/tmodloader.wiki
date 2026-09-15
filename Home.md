@@ -38,7 +38,9 @@ Screenshots from the project's preview server. Select an image to view full size
 
 ## Documentation scope
 
-These pages describe the project source reviewed on September 15, 2026 at commit `e38afa1`. The checkout identifies container version **2.2.0**, with the WebUI-enabled default and simplified Compose deployment listed under **Unreleased**. The setup guide explicitly enables the dashboard; do not assume every published image has the source checkout's defaults. Check the [changelog](https://github.com/Crosis47/tmodloader/blob/master/CHANGELOG.md) for your release.
+These pages document container version **3.0.1**, checked against project commit `d0a7285` and the published release on September 15, 2026. Since 3.0.0, the WebUI is enabled by default and Compose uses an environment file, ports, and persistent storage. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+
+Upgrading an existing deployment? Read [Upgrading from 2.x](Updates-and-Storage#upgrading-from-2x) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Version 3.0.1 uses matching container-version tags for images and GitHub Releases. See the [3.0.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1) for changes and the bundled tModLoader version.
 
 Supported container architectures are Linux AMD64 and ARM64. Players need compatible tModLoader versions and mods. Container versions and bundled tModLoader versions are separate; see [Updates and storage](Updates-and-Storage).
 

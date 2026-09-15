@@ -34,6 +34,8 @@ Run the following Docker commands from that directory.
 
 ## 2. Choose your settings
 
+Version **3.0.0** enables the dashboard by default. The default configuration mode remains `env`; choose `web` below if you want to edit game settings in your browser.
+
 For dashboard-managed settings, explicitly set these values in `.env`:
 
 ```dotenv

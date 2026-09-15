@@ -23,6 +23,26 @@ Keep these folders across container replacement. Do not share one live data dire
 
 ## Update the image
 
+### Upgrading from 2.x
+
+Version 3.0.0 changes the default startup experience: the WebUI is enabled, and a server without an existing admin credential waits for first-run setup before launching the game.
+
+Before pulling the new image, choose the intended behavior in your deployment:
+
+| Deployment | Configuration and startup |
+| --- | --- |
+| Game-only, unattended server | Explicitly set `TMOD_WEB_ENABLED=0` in `.env`, or in your existing Compose environment. This skips dashboard setup. |
+| Dashboard with no existing credential | Use `TMOD_WEB_ENABLED=1`, expose the dashboard privately, start the container, then complete setup using the code in its logs. Game startup continues automatically. |
+| Dashboard with an existing valid credential | Keep the persistent data directory and any external credential mount. The existing credential is reused. |
+
+`TMOD_CONFIG_SOURCE` remains `env` by default. Set it to `web` only if you want dashboard-managed game settings. Existing saved web values retain precedence over matching environment values.
+
+The supplied 3.0.0 Compose file loads `.env` with `env_file` and uses image defaults for initialization. If keeping an older Compose file, review explicit `environment` entries: those override values supplied by `env_file`, including `TMOD_WEB_ENABLED`. If adopting the new file, carry over your deployment's ports, mount paths, and optional secret/custom-configuration mounts. Keep the same data and backup directories.
+
+Follow the backup preparation above, then the image update commands below. If startup waits at admin setup, follow [Getting started](Getting-Started#3-start-the-container).
+
+### Pull and recreate
+
 The supplied Compose file uses `ghcr.io/crosis47/tmodloader:latest`. To update that deployment:
 
 ```bash
@@ -34,13 +54,35 @@ docker compose logs --tail=200 tmodloader
 
 This restarts the server. Verify health, the selected world, loaded mods, and a client connection afterward.
 
-For a controlled deployment, use a specific published image tag or digest from the project's release/package pages in the Compose `image` field. A digest is the immutable image identifier.
+For a controlled deployment, use a numbered image tag or digest in the Compose `image` field, as described below. A digest is the immutable image identifier.
+
+## Image tags and channels
+
+Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match the container version. The bundled tModLoader version is recorded in release notes and image labels, rather than appended to the tag.
+
+| Image tag | Selects |
+| --- | --- |
+| `ghcr.io/crosis47/tmodloader:3.0.1` | Numbered stable release 3.0.1 |
+| `ghcr.io/crosis47/tmodloader:3.0.1-preview` | Numbered preview release 3.0.1 |
+| `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
+| `ghcr.io/crosis47/tmodloader:stable` | Moving stable-channel alias |
+| `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
+
+To select the numbered stable version, set this under the `tmodloader` service in Compose:
+
+```yaml
+image: ghcr.io/crosis47/tmodloader:3.0.1
+```
+
+Use the digest listed in the release notes when you need an immutable reference. Each newly packaged upstream tModLoader release now requires a container version bump. Do not construct the older combined container/tModLoader tag format for new releases.
+
+The [stable 3.0.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
-The container project has its own version in `VERSION`. Release metadata and exact image tags also identify the bundled tModLoader version and release channel. Updating the container can therefore change both container behavior and the game runtime; check both versions when troubleshooting client compatibility.
+The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. Updating the container can change both container behavior and the game runtime, so check both versions when troubleshooting client compatibility.
 
-The source checkout can contain unreleased changes. Consult the release matching your image when a setting or feature differs from this wiki.
+This wiki targets container 3.0.1. Consult the release matching your image when a setting or feature differs from these instructions. Screenshot version labels are examples from the preview server, not the documented container version.
 
 ## Recovery after an update
 

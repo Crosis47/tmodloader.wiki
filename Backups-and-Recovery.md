@@ -18,6 +18,10 @@ docker compose exec --user tml:tml -T tmodloader tmod-backup backup
 
 The supplied Compose deployment stores archives in `./backups`. Keep another copy on separate storage.
 
+Each backup is a bundle directory containing `manifest.json` and `data.tar.gz`. Copy the whole bundle when moving backups; verification and restore require both files.
+
+`/backups` must be a separate writable mount outside `/data`, as in the supplied Compose file. Backups reject symbolic links, special files, and nested filesystem mounts within the data being archived. Restore also needs enough free space in `/data` to stage the restored files alongside the originals.
+
 ## Schedule and retention
 
 | Setting | Default | Meaning |

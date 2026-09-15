@@ -20,6 +20,7 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 | Dashboard unavailable from another computer | The supplied port is localhost-only. Use the SSH tunnel in [Networking and access](Networking-and-Access). |
 | Dashboard requests fail after changing its URL | Ensure `TMOD_WEB_ORIGIN` matches the exact browser origin and recreate the container after changing `.env`. |
 | Settings cannot be edited or a selection cannot load | Check `TMOD_CONFIG_SOURCE=web`. Custom configuration mode also restricts world/playthrough operations. |
+| Startup reports invalid web-managed configuration with a custom file | `TMOD_USECONFIGFILE=Yes` requires `TMOD_CONFIG_SOURCE=env`. Use generated configuration if you want web-managed settings. |
 | An `.env` change does not change saved web settings | Web mode preserves saved values over matching environment values. Edit and apply those settings in the dashboard. |
 | Saved settings do not affect the running game | Review and apply the draft, then wait for confirmed healthy startup. |
 | World evil, size, or seed appears unchanged | Generation settings only affect new worlds. Choose an unused world name. |
@@ -42,6 +43,8 @@ Check the console for completion. This updates the live world; use a backup to c
 ## More startup detail
 
 Set `TMOD_LOG_LEVEL=debug` in the active configuration source and apply the change. In environment mode, recreate with `docker compose up -d`; in web mode, save and apply through Configuration. Return to `normal` after investigating if you prefer less console output.
+
+Raw console output is retained at `/data/tModLoader/Logs/container-console.log`, which is `./data/tModLoader/Logs/container-console.log` with the supplied Compose mounts. Dashboard console history also provides retained console runs. Inspect these when the displayed Docker log excerpt omits the failure details.
 
 ## Report a problem
 

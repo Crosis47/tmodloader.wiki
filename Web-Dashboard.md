@@ -1,6 +1,6 @@
 # Web dashboard
 
-The dashboard provides server status and administrative controls. Enable it with `TMOD_WEB_ENABLED=1`; first-run setup uses a one-time code from container logs. See [Getting started](Getting-Started).
+The dashboard provides server status and administrative controls and is enabled by default in **3.0.0** (`TMOD_WEB_ENABLED=1`). First-run setup uses a one-time code from container logs, and the game waits until setup is complete. Set `TMOD_WEB_ENABLED=0` to opt out. See [Getting started](Getting-Started).
 
 ## Access and credentials
 

@@ -9,7 +9,7 @@ The deployment uses `.env` beside `docker-compose.yml`. The [commented configura
 | `TMOD_CONFIG_SOURCE=env` | Environment values manage game settings. Recreate the container after editing `.env`. |
 | `TMOD_CONFIG_SOURCE=web` | Environment values seed initial settings. Saved dashboard values then override matching environment values, including intentionally empty values. Save, review, and apply changes in the dashboard. |
 
-The dashboard is independently controlled by `TMOD_WEB_ENABLED`. Set it to `0` to disable the dashboard and first-run admin setup. The source checkout defaults to `1`; this default is listed as unreleased after 2.2.0. Set the value explicitly when deploying.
+The dashboard is independently controlled by `TMOD_WEB_ENABLED`, which defaults to `1` in **3.0.0**. First startup waits for dashboard admin setup before starting the game. Set it to `0` to disable the dashboard and setup step for unattended game-only startup. `TMOD_CONFIG_SOURCE` still defaults to `env`; an enabled dashboard does not automatically enable browser-managed settings.
 
 Docker port mappings, mounts, credential inputs, and configuration mode remain managed outside the dashboard. After editing `.env` or Compose:
 
@@ -21,11 +21,13 @@ A plain container restart does not import a changed Compose environment. In web 
 
 ## Custom server configuration
 
-Set `TMOD_USECONFIGFILE=Yes` and enable the provided Compose mount for `customconfig.txt` at `/terraria-server/customconfig.txt`. The custom file's listening port must match `TMOD_PORT`. This mode changes how game configuration is supplied and restricts dashboard world/playthrough operations; use generated configuration for the standard dashboard workflow.
+Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and enable the provided Compose mount for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
+
+The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
 
 ## Defaults reference
 
-These defaults reflect the reviewed source template, not a guarantee about older images. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.0.1** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 

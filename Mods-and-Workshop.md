@@ -8,6 +8,8 @@ In web mode, use **Workshop** to look up an item URL or ID, review the selection
 
 Removing an entry disables it on managed startup while retaining cached downloads. Check the dashboard and startup logs for the mods actually loaded.
 
+Mods explicitly identified as client-only are excluded from the server selection. Workshop cards mark these entries, and the apply flow reports removed client-only mods. This filtering does not guarantee that every remaining mod is compatible with your server or world; review the confirmed loaded-mod list and console output after startup.
+
 ## Lookup versus search
 
 - URL and ID lookup does not require a Steam API key.
