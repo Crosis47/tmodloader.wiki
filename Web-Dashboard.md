@@ -10,6 +10,25 @@ The supplied Compose deployment exposes the dashboard at [http://localhost:8080]
 
 Remote access is covered in [Networking and access](Networking-and-Access).
 
+## Dashboard preview
+
+[![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
+
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. Screenshot from the project's preview server; displayed version, world names, and status values are examples. Select it to view full size.*
+
+## Replace a forgotten admin token
+
+For the default credential stored in `/data/admin/token.argon2`, run this from an interactive terminal on the Docker host:
+
+```bash
+docker compose exec --user tml:tml tmodloader python3 /terraria-server/admin_auth.py setup
+docker compose restart tmodloader
+```
+
+The setup command prompts for the new token twice without displaying it and writes its hash. Run the restart only after setup reports success; restarting interrupts the game and makes the dashboard load the new credential. Sign in with the new token afterward. Do not add `-T`: this command requires an interactive terminal.
+
+If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, replace that hash through your host-side secret provisioning process instead. The container cannot overwrite a read-only mount. Restart after updating the credential. Do not delete the data directory to reset dashboard access.
+
 ## Dashboard sections
 
 | Section | Purpose |

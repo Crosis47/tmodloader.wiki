@@ -6,6 +6,10 @@
 
 In web mode, open **Worlds**, review the saved-world inventory, and stage creation or switching. Review the draft and apply it to restart the game. In environment mode, update `.env` and run `docker compose up -d`.
 
+[![Worlds page showing the saved-world list, new-world generation options, and saved draft controls](images/dashboard-worlds.png)](images/dashboard-worlds.png)
+
+*The Worlds page groups saved worlds, creation options, and draft review in one place. This preview-server screenshot shows example values; select it to view full size.*
+
 ## Generation options
 
 | Setting | Values | Default |

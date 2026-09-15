@@ -16,6 +16,7 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 | Symptom | Check and next step |
 | --- | --- |
 | Game waits on first boot | With WebUI enabled, complete admin setup using the code in container logs. For game-only operation, set `TMOD_WEB_ENABLED=0` and recreate the container. |
+| Admin token is forgotten | Use the host-terminal reset procedure in [Web dashboard](Web-Dashboard#replace-a-forgotten-admin-token). |
 | Dashboard unavailable from another computer | The supplied port is localhost-only. Use the SSH tunnel in [Networking and access](Networking-and-Access). |
 | Dashboard requests fail after changing its URL | Ensure `TMOD_WEB_ORIGIN` matches the exact browser origin and recreate the container after changing `.env`. |
 | Settings cannot be edited or a selection cannot load | Check `TMOD_CONFIG_SOURCE=web`. Custom configuration mode also restricts world/playthrough operations. |

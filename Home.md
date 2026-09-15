@@ -13,6 +13,17 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ## Guides
 
+### Dashboard gallery
+
+Screenshots from the project's preview server. Select an image to view full size; the guide links below each image explain the workflow. Displayed versions and server values are examples.
+
+| Server overview | World management | Backups and recovery |
+| :---: | :---: | :---: |
+| [![Server overview](images/dashboard-overview.png)](images/dashboard-overview.png) | [![World management](images/dashboard-worlds.png)](images/dashboard-worlds.png) | [![Backups and recovery](images/dashboard-backups.png)](images/dashboard-backups.png) |
+| [Dashboard guide](Web-Dashboard) | [Worlds guide](Worlds-and-Playthroughs) | [Backup and recovery guide](Backups-and-Recovery) |
+
+### Browse the wiki
+
 | Guide | What you will find |
 | --- | --- |
 | [Getting started](Getting-Started) | Docker deployment, first-run setup, and joining |
@@ -27,7 +38,7 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ## Documentation scope
 
-These pages describe the project source reviewed on September 14, 2026. The checkout identifies container version **2.2.0**, with the WebUI-enabled default and simplified Compose deployment listed under **Unreleased**. The setup guide explicitly enables the dashboard; do not assume every published image has the source checkout's defaults. Check the [changelog](https://github.com/Crosis47/tmodloader/blob/master/CHANGELOG.md) for your release.
+These pages describe the project source reviewed on September 15, 2026 at commit `e38afa1`. The checkout identifies container version **2.2.0**, with the WebUI-enabled default and simplified Compose deployment listed under **Unreleased**. The setup guide explicitly enables the dashboard; do not assume every published image has the source checkout's defaults. Check the [changelog](https://github.com/Crosis47/tmodloader/blob/master/CHANGELOG.md) for your release.
 
 Supported container architectures are Linux AMD64 and ARM64. Players need compatible tModLoader versions and mods. Container versions and bundled tModLoader versions are separate; see [Updates and storage](Updates-and-Storage).
 

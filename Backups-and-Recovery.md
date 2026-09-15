@@ -6,6 +6,10 @@ Backups save and stop the game, create an archive, and restart the game. **Playe
 
 Open **Backups & recovery** in the dashboard and request a backup. Follow its status and confirm the server becomes healthy afterward.
 
+[![Backups and recovery page showing Back up now, archive verification, restore review, and recovery progress](images/dashboard-backups.png)](images/dashboard-backups.png)
+
+*Use **Back up now** to create an archive. The same page provides **Verify & preview**, restore review, and recovery progress. This preview-server screenshot shows example archive and status values; select it to view full size.*
+
 From the Docker host:
 
 ```bash
