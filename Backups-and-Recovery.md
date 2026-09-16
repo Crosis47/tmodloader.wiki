@@ -6,9 +6,9 @@ Backups save and stop the game, create an archive, and restart the game. **Playe
 
 Open **Backups & recovery** in the dashboard and request a backup. Follow its status and confirm the server becomes healthy afterward.
 
-[![Backups and recovery page showing Back up now, archive verification, restore review, and recovery progress](images/dashboard-backups.png)](images/dashboard-backups.png)
+[![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. The same page provides **Verify & preview**, restore review, and recovery progress. This preview-server screenshot shows example archive and status values; select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. Captured from the local preview with the 3.2.0 dashboard code; archive values and the older preview container label are examples. Select it to view full size.*
 
 From the Docker host:
 
@@ -27,22 +27,38 @@ Each backup is a bundle directory containing `manifest.json` and `data.tar.gz`. 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `TMOD_BACKUP_INTERVAL` | `0` | Minutes between backups; `0` disables scheduling |
-| `TMOD_BACKUP_KEEP` | `7` | Verified backup bundles retained for this data directory |
+| `TMOD_BACKUP_KEEP` | `7` | Verified backup bundles retained for this data directory and current build |
 | `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Minimum available space in MiB before beginning a backup |
 | `TMOD_AUTOSAVE_INTERVAL` | `10` | Minutes between live saves; `0` disables scheduled autosaves |
 
 Set the backup interval to `1440` for approximately one backup every 24 hours. This is an interval, not a fixed time-of-day schedule; container startup or a manual backup resets it.
 
-Retention cleanup happens after a successful backup and restart. It does not prune retained recovery originals. The free-space threshold is a reserve check, not an estimate of the required archive size.
+Retention cleanup happens after a successful backup and restart. It preserves archives from other container builds and does not prune retained recovery originals, so total storage can exceed the configured archive count. The free-space threshold is a reserve check, not an estimate of the required archive size.
+
+## Inspect archive contents
+
+Select an archive name to expand its backup date, world files, last running world when recorded, enabled mods, Workshop selections, file counts, sizes, included settings/logs, and runtime compatibility. **Inspect & verify** checks the checksum and actual archive contents, including older bundles without a recorded summary. Inspection progress and errors appear beside the archive.
+
+Check the world-identification source: a newer backup can record **Running settings at backup**, while an older backup may only report **Saved world selection (running world unconfirmed)**. A saved selection is not proof that the world was running when the archive was made.
+
+## Prepare a copy for another container build
+
+After inspection, **Prepare for Running Container Version** appears when the archive uses the same tModLoader release as the running container but a different container build. Confirming creates and verifies a separate bundle for the current build, preserving the original archive and the archived world data. The copy records which archive it came from and when it was prepared. Allow enough backup storage for the copy plus the configured free-space reserve.
+
+This does not convert between game releases. Different or unknown tModLoader versions require the matching original image. If recorded tModLoader binary hashes differ, preparation is also rejected even when the version labels match. Inspect an older archive first to recover any available version information.
 
 ## Restore through the dashboard
 
-1. Open **Backups & recovery** and select the intended archive.
-2. Preview and verify it. Check that it is the backup you want.
-3. Review and confirm the restore. The game stops while data is replaced.
+1. Open **Backups & recovery**, expand the intended archive, and use **Inspect & verify**.
+2. For a compatible archive, choose **Restore this backup** inside its expanded details. If needed, prepare a compatible copy first and inspect that copy.
+3. The **Review Restore** popup verifies the archive and available space. Check the preview, then choose **Confirm restore**. The game stops while data is replaced.
 4. Follow recovery progress and verify the resulting world and server health.
 
-Restore checks the container build fingerprint. Keep the original image version or digest: an archive from another build may require running its original image before restoring. If the archive changes after preview, preview it again.
+Restore checks the container build fingerprint. Keep the original image version or digest: an archive from another build requires a verified compatible copy or its original image. If the archive changes after inspection or preview, repeat that check before continuing. Opening the review popup does not itself restore data.
+
+[![Review Restore dialog with archive verification, available space, Confirm restore, and Cancel](images/dashboard-restore-review.png)](images/dashboard-restore-review.png)
+
+*Review the verified archive and storage checks before confirming. This screenshot only shows the review; no restore was performed.*
 
 The dashboard restore preserves the current admin credential. Original data is retained under `/data/.tmod-control/before-restore-*`; this is recovery material that consumes space, not part of normal archive retention.
 

@@ -4,13 +4,25 @@
 
 `TMOD_WORLDNAME` selects an existing world by name or creates a world if that name is missing. Do not include path separators in the name.
 
-In web mode, open **Worlds**, review the saved-world inventory, and stage creation or switching. Review the draft and apply it to restart the game. In environment mode, update `.env` and run `docker compose up -d`.
+In web mode, open **Worlds**. Choose **New World** to open the creation dialog, enter an unused name and generation options, then choose **Review & create** and review the restart confirmation. To load a saved world, use its **Switch** button, review the draft, and apply. The active world has a status badge instead of a Switch button. Applying saves and stops the game, disconnecting players. In environment mode, update `.env` and run `docker compose up -d`.
 
-[![Worlds page showing the saved-world list, new-world generation options, and saved draft controls](images/dashboard-worlds.png)](images/dashboard-worlds.png)
+[![Worlds page with expanded saved-world metadata, uptime, Journey actions, and draft controls](images/dashboard-worlds.png)](images/dashboard-worlds.png)
 
-*The Worlds page groups saved worlds, creation options, and draft review in one place. This preview-server screenshot shows example values; select it to view full size.*
+*Select a world name to expand its details. Captured from the local preview with the 3.2.0 dashboard code; server values and the older preview container label are examples. Select any screenshot to view full size.*
+
+## Saved-world details and uptime
+
+Expand a world to see its saved dimensions, difficulty, evil, seed, creation date, Hardmode status, special seeds, spawn and dungeon coordinates, and `.wld`/`.twld` file details. These values reflect its last save; mods can add progression beyond the base-game metadata. Expanded rows stay open during refreshes.
+
+**Current session uptime** starts when the world finishes loading and resets on a game restart or world switch. **Total uptime** accumulates loaded time across sessions and persists with the data directory. Tracking begins with this feature; earlier sessions are not included. Totals are checkpointed every five seconds and on normal shutdown, so an abrupt termination can lose up to five seconds. Inactive worlds show **Not active** for the current session and retain their totals. This measures server world uptime, not player playtime.
+
+Metadata supports world formats 194–279. An unsupported or unreadable header shows an explanation; file details and available world-selection controls remain usable. The list does not verify world integrity or mod compatibility.
 
 ## Generation options
+
+[![New World dialog with name, size, difficulty, evil, seed, and review controls](images/dashboard-new-world.png)](images/dashboard-new-world.png)
+
+*World creation now opens in a dialog on Worlds, rather than in the general Configuration form.*
 
 | Setting | Values | Default |
 | --- | --- | --- |
@@ -28,14 +40,24 @@ For explicit Corruption or Crimson generation, use a name of at most 26 characte
 
 `TMOD_JOURNEY_*` settings control who can use individual Journey powers: `0` locked, `1` host only, `2` everyone. They apply to Journey worlds and do not convert other worlds to Journey. See [Configuration](Configuration).
 
+On **Worlds**, use **Server Journey defaults** for shared permissions. A confirmed Journey world also offers **Set Journey permissions**: inherit the server defaults, or enable **Override server defaults for this world** and save its own values. Journey controls are hidden for non-Journey or unrecognized world types; the defaults control appears when a confirmed Journey world is available. Environment-managed permissions are read-only here.
+
+[![Journey permissions dialog with per-world override and save or review-and-apply controls](images/dashboard-journey.png)](images/dashboard-journey.png)
+
+*Save permissions for a later start, or review and apply them through the restart flow.*
+
+Existing global permissions seed the initial server defaults. **Save permissions** does not change the running game; permissions take effect when the world next starts. **Review & apply** stages the selected world and opens the restart confirmation. Overrides survive world switches and container restarts.
+
 ## Save a playthrough
 
 A playthrough stores a saved-world selection together with its world-generation settings, Journey permissions, and mod selection.
 
-1. Save your intended Configuration and Workshop changes, or choose to capture the running selection.
+1. Save your intended world and Journey changes on Worlds and mod changes in Workshop, or choose to capture the running selection.
 2. Open **Playthroughs**, choose the saved world and selection source, and give the playthrough a name.
 3. To return to it later, load it into the draft, review, and apply.
 
 Loading requires web-managed settings and is unavailable when using a custom server configuration file. The selected saved world must still be available.
+
+Applying a playthrough with different Journey permissions records that snapshot as the selected world's override; server defaults remain unchanged.
 
 Playthroughs do not archive world files or pin downloaded mod versions. A [mod profile](Mods-and-Workshop) saves only mod selections. Keep [backups](Backups-and-Recovery) before changing the mods used by a world.

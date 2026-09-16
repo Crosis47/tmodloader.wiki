@@ -9,7 +9,7 @@ The deployment uses `.env` beside `docker-compose.yml`. The [commented configura
 | `TMOD_CONFIG_SOURCE=env` | Environment values manage game settings. Recreate the container after editing `.env`. |
 | `TMOD_CONFIG_SOURCE=web` | Environment values seed initial settings. Saved dashboard values then override matching environment values, including intentionally empty values. Save, review, and apply changes in the dashboard. |
 
-The dashboard is independently controlled by `TMOD_WEB_ENABLED`, which defaults to `1` in **3.0.0**. First startup waits for dashboard admin setup before starting the game. Set it to `0` to disable the dashboard and setup step for unattended game-only startup. `TMOD_CONFIG_SOURCE` still defaults to `env`; an enabled dashboard does not automatically enable browser-managed settings.
+The dashboard is independently controlled by `TMOD_WEB_ENABLED`, which defaults to `1` since **3.0.0**. First startup waits for dashboard admin setup before starting the game. Set it to `0` to disable the dashboard and setup step for unattended game-only startup. The supplied `.env.example` selects `TMOD_CONFIG_SOURCE=web`; the application falls back to `env` when the variable is omitted. Set `env` explicitly for environment-managed settings.
 
 Docker port mappings, mounts, credential inputs, and configuration mode remain managed outside the dashboard. After editing `.env` or Compose:
 
@@ -27,7 +27,7 @@ The custom file supplies native game settings instead of the generated configura
 
 ## Defaults reference
 
-These defaults reflect the **3.0.1** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.2.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -36,9 +36,10 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `TMOD_WEB_ENABLED` | `1` | 1 enables the dashboard and first-run admin setup; 0 disables both. |
-| `TMOD_CONFIG_SOURCE` | `env` | env uses environment-managed settings; web enables saved dashboard settings. |
-| `TMOD_WEB_HOST_PORT` | `8080` | Dashboard port published on the Docker host, bound to localhost by supplied Compose. |
-| `TMOD_WEB_ORIGIN` | `http://localhost:8080` | Exact browser origin: scheme, hostname, and port when non-default. |
+| `TMOD_CONFIG_SOURCE` | `web` | Template default: saved dashboard settings. Set env for environment-managed settings; env is also the fallback if omitted. |
+| `TMOD_WEB_HOST_PORT` | `8080` | Dashboard port published on the Docker host for LAN access by supplied Compose. |
+| `TMOD_WEB_ORIGIN` | *(empty)* | Automatically accept the server IP or localhost with its browser port. For a hostname or reverse proxy, set the exact origin, including scheme and non-default port. |
+| `TMOD_WEB_TRUSTED_PROXY` | *(empty)* | Optional single proxy IP as seen by the container. That proxy must overwrite X-Forwarded-For with one client IP, set X-Forwarded-Proto to http or https, and preserve Host. No wildcard or proxy chain. |
 | `TMOD_WEB_TOKEN_FILE` | *(empty)* | Optional path inside the container to an existing Argon2id admin hash file. |
 | `TMOD_WORKSHOP_KEY_FILE` | *(empty)* | Optional Steam API key file inside the container; required for Workshop search. |
 
@@ -80,7 +81,7 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `TMOD_BACKUP_INTERVAL` | `0` | 0 disables scheduled backups. 1440 runs approximately every 24 hours. The interval resets on container start or after a manual backup. |
-| `TMOD_BACKUP_KEEP` | `7` | Number of verified backup bundles to keep for this data directory. Cleanup runs only after a successful backup and restart; recovery originals are not pruned. |
+| `TMOD_BACKUP_KEEP` | `7` | Number of verified backup bundles to keep for this data directory and current build. Cleanup runs only after a successful backup and restart; other-build archives and recovery originals are not pruned. |
 | `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Refuse a backup before stopping the game when /backups has less free space than this threshold. 1024 means 1 GiB. This is not an archive-size estimate; 0 disables the threshold. |
 | `TMOD_AUTOSAVE_INTERVAL` | `10` | Send a save command at this interval. 0 disables scheduled autosaves. Saves update the world in place; they do not create backup archives. |
 
@@ -117,7 +118,7 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | `TMOD_JOURNEY_BIOME_SPREAD` | `0` | Biome spread: 0 locked, 1 host only, 2 everyone. |
 | `TMOD_JOURNEY_SPAWN_RATE` | `0` | Enemy spawn rate: 0 locked, 1 host only, 2 everyone. |
 
-All Journey permissions use `0` for locked, `1` for host only, and `2` for everyone. They affect Journey worlds only.
+All Journey permissions use `0` for locked, `1` for host only, and `2` for everyone. They affect Journey worlds only. In web mode, manage **Server Journey defaults** and per-world overrides on **Worlds**, not Configuration. Existing global permissions seed the initial defaults. Saved overrides persist across world switches and restarts; see [Journey permissions](Worlds-and-Playthroughs#journey-permissions).
 
 ## Runtime notes
 

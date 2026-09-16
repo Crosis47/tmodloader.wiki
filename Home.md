@@ -15,12 +15,17 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ### Dashboard gallery
 
-Screenshots from the project's preview server. Select an image to view full size; the guide links below each image explain the workflow. Displayed versions and server values are examples.
+Screenshots captured on September 16, 2026 from the local preview running the 3.2.0 dashboard code. Its older container version label and server values are examples. Select an image to view full size; the guide links below explain the workflow.
 
 | Server overview | World management | Backups and recovery |
 | :---: | :---: | :---: |
 | [![Server overview](images/dashboard-overview.png)](images/dashboard-overview.png) | [![World management](images/dashboard-worlds.png)](images/dashboard-worlds.png) | [![Backups and recovery](images/dashboard-backups.png)](images/dashboard-backups.png) |
 | [Dashboard guide](Web-Dashboard) | [Worlds guide](Worlds-and-Playthroughs) | [Backup and recovery guide](Backups-and-Recovery) |
+
+| New World dialog | Journey permissions | Restore review |
+| :---: | :---: | :---: |
+| [![New World creation dialog](images/dashboard-new-world.png)](images/dashboard-new-world.png) | [![Per-world Journey permissions](images/dashboard-journey.png)](images/dashboard-journey.png) | [![Backup restore review dialog](images/dashboard-restore-review.png)](images/dashboard-restore-review.png) |
+| [Generation options](Worlds-and-Playthroughs#generation-options) | [Journey permissions](Worlds-and-Playthroughs#journey-permissions) | [Restore guide](Backups-and-Recovery#restore-through-the-dashboard) |
 
 ### Browse the wiki
 
@@ -38,9 +43,11 @@ Screenshots from the project's preview server. Select an image to view full size
 
 ## Documentation scope
 
-These pages document container version **3.0.1**, checked against project commit `d0a7285` and the published release on September 15, 2026. Since 3.0.0, the WebUI is enabled by default and Compose uses an environment file, ports, and persistent storage. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages document container version **3.2.0**, checked against project commit `daf53b7` and the published release on September 16, 2026. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
-Upgrading an existing deployment? Read [Upgrading from 2.x](Updates-and-Storage#upgrading-from-2x) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Version 3.0.1 uses matching container-version tags for images and GitHub Releases. See the [3.0.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1) for changes and the bundled tModLoader version.
+Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) for changes and the bundled tModLoader version.
+
+Version 3.2.0 adds expandable world details and uptime, Journey defaults and per-world permissions, a running-versus-saved settings review, and backup inspection with verified copies for compatible container builds. World creation and Journey controls now live on **Worlds**; restore actions live inside expanded backup details.
 
 Supported container architectures are Linux AMD64 and ARM64. Players need compatible tModLoader versions and mods. Container versions and bundled tModLoader versions are separate; see [Updates and storage](Updates-and-Storage).
 

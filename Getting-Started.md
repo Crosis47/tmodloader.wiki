@@ -34,9 +34,9 @@ Run the following Docker commands from that directory.
 
 ## 2. Choose your settings
 
-Version **3.0.0** enables the dashboard by default. The default configuration mode remains `env`; choose `web` below if you want to edit game settings in your browser.
+The dashboard is enabled by default. The supplied `.env.example` selects `web` so you can edit game settings in your browser.
 
-For dashboard-managed settings, explicitly set these values in `.env`:
+For dashboard-managed settings, review these values in `.env`:
 
 ```dotenv
 TMOD_WEB_ENABLED=1
@@ -62,13 +62,13 @@ docker compose logs --tail=100 --follow tmodloader
 With the dashboard enabled, game startup waits for initial admin setup:
 
 1. Find the one-time setup code in the container logs.
-2. Open [http://localhost:8080](http://localhost:8080) on the Docker host.
+2. Open `http://SERVER-IP:8080` from your LAN, replacing `SERVER-IP` with the Docker host's IP address, or [http://localhost:8080](http://localhost:8080) on the host itself.
 3. Enter the setup code and choose an admin token: 8–256 ASCII characters, with no whitespace.
-4. Save the token in your password manager.
+4. Confirm the token. The form shows validation and matching indicators; **Create token and start server** becomes available when all fields are ready. Submit, then save the token in your password manager.
 
 The game starts automatically after setup. Initial mod downloads and world generation can take several minutes. `Ctrl+C` stops following logs without stopping the container.
 
-For a remote Docker host, follow [Networking and access](Networking-and-Access) to reach the private dashboard.
+An incorrect setup code produces a specific error; recheck the current container logs and retry. If the connection drops, follow the form's recovery guidance. For hostnames, HTTPS proxies, or SSH tunnels, see [Networking and access](Networking-and-Access).
 
 ## 4. Join the game
 

@@ -17,8 +17,11 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 | --- | --- |
 | Game waits on first boot | With WebUI enabled, complete admin setup using the code in container logs. For game-only operation, set `TMOD_WEB_ENABLED=0` and recreate the container. |
 | Admin token is forgotten | Use the host-terminal reset procedure in [Web dashboard](Web-Dashboard#replace-a-forgotten-admin-token). |
-| Dashboard unavailable from another computer | The supplied port is localhost-only. Use the SSH tunnel in [Networking and access](Networking-and-Access). |
+| Dashboard unavailable from another computer | Current Compose publishes the dashboard for LAN access. Check the host IP, published port, firewall, and whether an older Compose file still binds only to localhost. See [Networking and access](Networking-and-Access). |
+| Dashboard says HTTPS is required | HTTP only accepts RFC 1918 or loopback source addresses. Use HTTPS for other sources, including VPN ranges outside RFC 1918. |
+| Proxy requests or forwarded headers are rejected | Configure one exact `TMOD_WEB_TRUSTED_PROXY` IP as seen by the container; the proxy must overwrite the client-IP/protocol headers and preserve Host. |
 | Dashboard requests fail after changing its URL | Ensure `TMOD_WEB_ORIGIN` matches the exact browser origin and recreate the container after changing `.env`. |
+| First-run submission is disabled or the setup code is rejected | Complete all fields, use an 8–256 character non-whitespace ASCII token, and make both token entries match. Check the current one-time code in the container logs. |
 | Settings cannot be edited or a selection cannot load | Check `TMOD_CONFIG_SOURCE=web`. Custom configuration mode also restricts world/playthrough operations. |
 | Startup reports invalid web-managed configuration with a custom file | `TMOD_USECONFIGFILE=Yes` requires `TMOD_CONFIG_SOURCE=env`. Use generated configuration if you want web-managed settings. |
 | An `.env` change does not change saved web settings | Web mode preserves saved values over matching environment values. Edit and apply those settings in the dashboard. |
@@ -28,7 +31,10 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 | Mods fail while Steam is unavailable | Inspect download errors and offline policy. `use-cache` needs existing cached content; `strict` fails required update checks. |
 | Players cannot connect | Verify healthy game startup, compatible client version/mods, host TCP port publishing, firewall, and router forwarding. |
 | Backup fails before stopping the game | Check writable backup storage and available disk space against `TMOD_BACKUP_MIN_FREE_MB`. |
-| Restore rejects a build mismatch | Use the original image build that created the archive. |
+| Restore rejects a build mismatch | Inspect the archive. If the tModLoader release matches, use Prepare for Running Container Version and inspect/restore the new copy. Otherwise use the original image build. |
+| Backup inspection fails | Read the error beside the archive, check that both bundle files exist and storage is accessible, and retry after fixing the cause. Keep the original archive. |
+| Journey controls are missing | Controls appear for confirmed Journey worlds only. Unsupported headers or other difficulty modes do not show them. Manage permissions on Worlds, not Configuration. |
+| World total uptime is lower than expected | Tracking starts with the new feature and counts loaded server time, not historical sessions or player playtime. Inactive worlds retain totals but have no current-session uptime. |
 | Interrupted restore blocks startup | Preserve `restore-pending` and recovery originals; follow [Backups and recovery](Backups-and-Recovery). |
 | Persistent folders report permission errors | Check mount paths and whether the host filesystem permits startup ownership repair to UID/GID 1000:1000. |
 

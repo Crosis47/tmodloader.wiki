@@ -4,7 +4,7 @@ The dashboard provides server status and administrative controls and is enabled 
 
 ## Access and credentials
 
-The supplied Compose deployment exposes the dashboard at [http://localhost:8080](http://localhost:8080) on the Docker host. Use your admin token to sign in. Tokens must contain 8–256 non-whitespace ASCII characters; the container stores an Argon2id hash, by default at `/data/admin/token.argon2`.
+The supplied Compose deployment exposes the dashboard at `http://SERVER-IP:8080` on your LAN, or [http://localhost:8080](http://localhost:8080) on the Docker host. Use your admin token to sign in. Tokens must contain 8–256 non-whitespace ASCII characters; the container stores an Argon2id hash, by default at `/data/admin/token.argon2`.
 
 `TMOD_WEB_TOKEN_FILE` optionally selects an existing hash file inside the container. It must contain an Argon2id hash, not a plaintext token, and requires a matching mount when supplied externally.
 
@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. Screenshot from the project's preview server; displayed version, world names, and status values are examples. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. Captured from the local preview with the 3.2.0 dashboard code; the older container label, world names, and status values are examples. Select it to view full size.*
 
 ## Replace a forgotten admin token
 
@@ -35,9 +35,9 @@ If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, re
 | --- | --- |
 | Overview | Read server health, world, players, mods, and pending-action summaries |
 | Players | Refresh player information, announce messages, and review kick or ban actions |
-| Worlds | Inspect saved worlds and stage world creation or switching |
-| Backups & recovery | Create backups, preview and restore archives, and inspect recovery state |
-| Configuration | Edit supported settings in web mode |
+| Worlds | Expand world metadata and uptime, open New World, switch worlds, and manage Journey permissions |
+| Backups & recovery | Expand archive details, inspect compatibility, prepare compatible copies, and review restores |
+| Configuration | Edit supported settings in web mode; world creation and Journey controls are on Worlds |
 | Workshop | Look up mods and collections and stage mod selections |
 | Playthroughs | Save and load a world with its mod and world/Journey selections |
 | Mod profiles | Save and load named mod selections |
@@ -49,11 +49,11 @@ Set `TMOD_CONFIG_SOURCE=web` to edit managed settings and load selections. `env`
 
 1. Edit a value or select a world/mod selection.
 2. Save or stage the changes. Unsaved edits have not yet been stored.
-3. Review the saved draft. Saved-but-not-applied settings are not the running settings.
+3. Select **Review saved changes** to compare running and saved values, including world and Journey settings changed outside Configuration. Unsaved form edits are not included.
 4. Use **Review & apply** or the page's review-and-restart control.
 5. Follow progress until the game returns to a healthy state.
 
-Applying changes restarts the game and disconnects players. The attention banner highlights pending work or recovery issues. If another session changed settings, refresh and review the current draft before trying again.
+Applying changes restarts the game and disconnects players. Amber cards identify unsaved edits; blue cards identify saved-but-not-applied settings. The attention banner shows a saved-change reminder only when the saved values differ from the running settings. If another session changed settings, refresh and review the current draft before trying again.
 
 ## Player and console actions
 

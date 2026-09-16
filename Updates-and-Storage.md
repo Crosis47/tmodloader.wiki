@@ -35,11 +35,23 @@ Before pulling the new image, choose the intended behavior in your deployment:
 | Dashboard with no existing credential | Use `TMOD_WEB_ENABLED=1`, expose the dashboard privately, start the container, then complete setup using the code in its logs. Game startup continues automatically. |
 | Dashboard with an existing valid credential | Keep the persistent data directory and any external credential mount. The existing credential is reused. |
 
-`TMOD_CONFIG_SOURCE` remains `env` by default. Set it to `web` only if you want dashboard-managed game settings. Existing saved web values retain precedence over matching environment values.
+The current `.env.example` selects `TMOD_CONFIG_SOURCE=web`. Set it explicitly to `env` if you want environment-managed game settings; `env` is the application fallback when omitted. Existing saved web values retain precedence over matching environment values.
 
 The supplied 3.0.0 Compose file loads `.env` with `env_file` and uses image defaults for initialization. If keeping an older Compose file, review explicit `environment` entries: those override values supplied by `env_file`, including `TMOD_WEB_ENABLED`. If adopting the new file, carry over your deployment's ports, mount paths, and optional secret/custom-configuration mounts. Keep the same data and backup directories.
 
 Follow the backup preparation above, then the image update commands below. If startup waits at admin setup, follow [Getting started](Getting-Started#3-start-the-container).
+
+### Upgrading existing deployments
+
+Updating an image does not replace your Compose file or `.env`. Compare those files with the current templates before adopting new defaults:
+
+- The current template selects `web` mode. Keep an explicit `env` setting for environment-managed deployments or custom configuration files.
+- Since 3.1.0, supplied Compose publishes the dashboard for direct LAN access instead of binding only to localhost. Keep the loopback mapping if you want tunnel-only access. Empty `TMOD_WEB_ORIGIN` supports IP/port access; hostnames and proxies need the settings in [Networking and access](Networking-and-Access).
+- Version 3.1.1 improves first-run validation and fixes creation of world names containing spaces. Existing worlds remain preserved.
+- Version 3.2.0 moves creation and Journey permissions to Worlds, adds world metadata and uptime, and places restore controls inside expanded archive details. Existing global Journey values seed the server defaults; per-world overrides persist with `/data`.
+- World uptime starts being recorded with this feature; prior play sessions are not reconstructed. Backup retention now preserves archives from other builds, which can increase storage use.
+
+Inspect older backups after upgrading. When their tModLoader release matches, you can prepare a verified copy for the current build; unknown or different releases still require the original image. See [Backups and recovery](Backups-and-Recovery#prepare-a-copy-for-another-container-build).
 
 ### Pull and recreate
 
@@ -62,8 +74,8 @@ Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match th
 
 | Image tag | Selects |
 | --- | --- |
-| `ghcr.io/crosis47/tmodloader:3.0.1` | Numbered stable release 3.0.1 |
-| `ghcr.io/crosis47/tmodloader:3.0.1-preview` | Numbered preview release 3.0.1 |
+| `ghcr.io/crosis47/tmodloader:3.2.0` | Numbered stable release 3.2.0 |
+| `ghcr.io/crosis47/tmodloader:3.2.0-preview` | Numbered preview release 3.2.0 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
 | `ghcr.io/crosis47/tmodloader:stable` | Moving stable-channel alias |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
@@ -71,18 +83,18 @@ Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match th
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
 ```yaml
-image: ghcr.io/crosis47/tmodloader:3.0.1
+image: ghcr.io/crosis47/tmodloader:3.2.0
 ```
 
 Use the digest listed in the release notes when you need an immutable reference. Each newly packaged upstream tModLoader release now requires a container version bump. Do not construct the older combined container/tModLoader tag format for new releases.
 
-The [stable 3.0.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.0.1-preview) before selecting preview and coordinate client versions with players.
+The [stable 3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
 The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. Updating the container can change both container behavior and the game runtime, so check both versions when troubleshooting client compatibility.
 
-This wiki targets container 3.0.1. Consult the release matching your image when a setting or feature differs from these instructions. Screenshot version labels are examples from the preview server, not the documented container version.
+This wiki targets container 3.2.0. Consult the release matching your image when a setting or feature differs from these instructions. Screenshot version labels are examples from the preview server, not the documented container version.
 
 ## Recovery after an update
 
