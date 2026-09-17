@@ -48,7 +48,7 @@ Overview, Worlds, Backups, and Workshop screenshots were refreshed from the READ
 
 ## Documentation scope
 
-These pages document container version **3.2.0**, checked against project commit `7808d93` and the published release on September 17, 2026. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages document container version **3.2.0**, checked against project commit `fe639ed` and the published release on September 17, 2026. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
 Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) for changes and the bundled tModLoader version.
 

@@ -77,8 +77,9 @@ Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match th
 | `ghcr.io/crosis47/tmodloader:3.2.0` | Numbered stable release 3.2.0 |
 | `ghcr.io/crosis47/tmodloader:3.2.0-preview` | Numbered preview release 3.2.0 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
-| `ghcr.io/crosis47/tmodloader:stable` | Moving stable-channel alias |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
+
+Only `latest` and `preview` are updated as moving channel aliases. The `stable` image tag is no longer updated on GHCR or Docker Hub. If your Compose file uses `:stable`, change it to `:latest` to keep following tested stable builds, or select a numbered version for controlled updates, then pull and recreate the container. The stable release channel itself is unchanged.
 
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
@@ -97,6 +98,8 @@ image: crosis47/tmodloader:3.2.0
 ```
 
 Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
+
+For moving Docker Hub tags, use `crosis47/tmodloader:latest` for stable builds or `crosis47/tmodloader:preview` for preview builds. A mirror retry updates an alias only when the corresponding GHCR alias still points to that release, so retrying an older release does not move the channel backward.
 
 ### Drydock version updates
 
