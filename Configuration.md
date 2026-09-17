@@ -21,7 +21,7 @@ A plain container restart does not import a changed Compose environment. In web 
 
 ## Custom server configuration
 
-Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and enable the provided Compose mount for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
+Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional mount from the [full Compose template](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
 
 The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
 

@@ -1,5 +1,9 @@
 # Mods and Workshop
 
+[![Steam Workshop search with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
+
+*Reused from the refreshed README gallery: the 3.2.0 Workshop interface with demonstration search results and real public Steam titles and artwork. This is an illustrative selection, not a live authenticated search. Select the image to view full size.*
+
 ## Choose mods
 
 `TMOD_MODS` accepts comma-separated Workshop item IDs and collections prefixed with `collection:`. For example, the format is `ITEM_ID,collection:COLLECTION_ID`; replace these placeholders with numeric Workshop IDs.
@@ -17,6 +21,25 @@ Mods explicitly identified as client-only are excluded from the server selection
 - Saving and loading mod profiles does not require a key.
 
 For search, set `TMOD_WORKSHOP_KEY_FILE` to the key file's path inside the container and enable the corresponding read-only mount in Compose. The supplied example uses `/run/secrets/steam-api-key`. Recreate the container after changing mounts or environment settings.
+
+### Enable Workshop search
+
+1. Save your Steam Web API key in `secrets/steam-api-key` beside your Compose file. The file should contain only the key; keep it private.
+2. Add this line to `.env`:
+
+```dotenv
+TMOD_WORKSHOP_KEY_FILE=/run/secrets/steam-api-key
+```
+
+3. Add this entry to the existing `volumes` list under the `tmodloader` service, keeping the data and backup mounts:
+
+```yaml
+      - "./secrets/steam-api-key:/run/secrets/steam-api-key:ro"
+```
+
+4. Run `docker compose up -d`, then open **Workshop** and search. In web mode, stage your chosen mods, review the saved selection, and apply it to restart the game.
+
+Without a key, use a Workshop item or collection URL/ID through the lookup controls instead.
 
 ## Download behavior
 

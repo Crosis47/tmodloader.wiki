@@ -8,7 +8,7 @@ In web mode, open **Worlds**. Choose **New World** to open the creation dialog, 
 
 [![Worlds page with expanded saved-world metadata, uptime, Journey actions, and draft controls](images/dashboard-worlds.png)](images/dashboard-worlds.png)
 
-*Select a world name to expand its details. Captured from the local preview with the 3.2.0 dashboard code; server values and the older preview container label are examples. Select any screenshot to view full size.*
+*Select a world name to expand its details. The refreshed README screenshot shows the 3.2.0 interface with demonstration world metadata and uptime. Select any screenshot to view full size.*
 
 ## Saved-world details and uptime
 
@@ -22,7 +22,7 @@ Metadata supports world formats 194–279. An unsupported or unreadable header s
 
 [![New World dialog with name, size, difficulty, evil, seed, and review controls](images/dashboard-new-world.png)](images/dashboard-new-world.png)
 
-*World creation now opens in a dialog on Worlds, rather than in the general Configuration form.*
+*World creation opens in a dialog on Worlds. This September 16 preview capture uses example server values and an older container version label.*
 
 | Setting | Values | Default |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ On **Worlds**, use **Server Journey defaults** for shared permissions. A confirm
 
 [![Journey permissions dialog with per-world override and save or review-and-apply controls](images/dashboard-journey.png)](images/dashboard-journey.png)
 
-*Save permissions for a later start, or review and apply them through the restart flow.*
+*Save permissions for a later start, or review and apply them through the restart flow. This dialog is from the September 16 local preview.*
 
 Existing global permissions seed the initial server defaults. **Save permissions** does not change the running game; permissions take effect when the world next starts. **Review & apply** stages the selected world and opens the restart confirmation. Overrides survive world switches and container restarts.
 

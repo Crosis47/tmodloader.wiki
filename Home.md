@@ -15,7 +15,7 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ### Dashboard gallery
 
-Screenshots captured on September 16, 2026 from the local preview running the 3.2.0 dashboard code. Its older container version label and server values are examples. Select an image to view full size; the guide links below explain the workflow.
+Overview, Worlds, Backups, and Workshop screenshots were refreshed from the README gallery on September 17, 2026. They show the 3.2.0 interface with demonstration server data; Workshop uses real public Steam titles and artwork in an illustrative results list. Dialog screenshots are from the September 16 local preview, whose older version label and server values are examples. Select an image to view full size.
 
 | Server overview | World management | Backups and recovery |
 | :---: | :---: | :---: |
@@ -26,6 +26,11 @@ Screenshots captured on September 16, 2026 from the local preview running the 3.
 | :---: | :---: | :---: |
 | [![New World creation dialog](images/dashboard-new-world.png)](images/dashboard-new-world.png) | [![Per-world Journey permissions](images/dashboard-journey.png)](images/dashboard-journey.png) | [![Backup restore review dialog](images/dashboard-restore-review.png)](images/dashboard-restore-review.png) |
 | [Generation options](Worlds-and-Playthroughs#generation-options) | [Journey permissions](Worlds-and-Playthroughs#journey-permissions) | [Restore guide](Backups-and-Recovery#restore-through-the-dashboard) |
+
+| Steam Workshop |
+| :---: |
+| [![Workshop search with Calamity Mod, Magic Storage, and Recipe Browser cards](images/dashboard-workshop.png)](images/dashboard-workshop.png) |
+| [Mods and Workshop guide](Mods-and-Workshop) |
 
 ### Browse the wiki
 
@@ -43,7 +48,7 @@ Screenshots captured on September 16, 2026 from the local preview running the 3.
 
 ## Documentation scope
 
-These pages document container version **3.2.0**, checked against project commit `daf53b7` and the published release on September 16, 2026. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages document container version **3.2.0**, checked against project commit `7808d93` and the published release on September 17, 2026. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
 Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) for changes and the bundled tModLoader version.
 
@@ -51,4 +56,4 @@ Version 3.2.0 adds expandable world details and uptime, Journey defaults and per
 
 Supported container architectures are Linux AMD64 and ARM64. Players need compatible tModLoader versions and mods. Container versions and bundled tModLoader versions are separate; see [Updates and storage](Updates-and-Storage).
 
-[Source code](https://github.com/Crosis47/tmodloader) · [Container images](https://github.com/Crosis47/tmodloader/pkgs/container/tmodloader) · [Releases](https://github.com/Crosis47/tmodloader/releases) · [Report an issue](https://github.com/Crosis47/tmodloader/issues)
+[Source code](https://github.com/Crosis47/tmodloader) Â· [Container images](https://github.com/Crosis47/tmodloader/pkgs/container/tmodloader) Â· [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader) Â· [Releases](https://github.com/Crosis47/tmodloader/releases) Â· [Report an issue](https://github.com/Crosis47/tmodloader/issues)

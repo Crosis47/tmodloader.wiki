@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. Captured from the local preview with the 3.2.0 dashboard code; the older container label, world names, and status values are examples. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. The refreshed README screenshot shows the 3.2.0 interface with demonstration server data. Select it to view full size.*
 
 ## Replace a forgotten admin token
 

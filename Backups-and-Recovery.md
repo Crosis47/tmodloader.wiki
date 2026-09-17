@@ -8,7 +8,7 @@ Open **Backups & recovery** in the dashboard and request a backup. Follow its st
 
 [![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. Captured from the local preview with the 3.2.0 dashboard code; archive values and the older preview container label are examples. Select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. The refreshed README screenshot shows the 3.2.0 interface with demonstration archives. Select it to view full size.*
 
 From the Docker host:
 
@@ -58,7 +58,7 @@ Restore checks the container build fingerprint. Keep the original image version 
 
 [![Review Restore dialog with archive verification, available space, Confirm restore, and Cancel](images/dashboard-restore-review.png)](images/dashboard-restore-review.png)
 
-*Review the verified archive and storage checks before confirming. This screenshot only shows the review; no restore was performed.*
+*Review the verified archive and storage checks before confirming. This September 16 local preview screenshot only shows the review; no restore was performed.*
 
 The dashboard restore preserves the current admin credential. Original data is retained under `/data/.tmod-control/before-restore-*`; this is recovery material that consumes space, not part of normal archive retention.
 

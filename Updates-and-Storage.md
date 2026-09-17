@@ -88,13 +88,34 @@ image: ghcr.io/crosis47/tmodloader:3.2.0
 
 Use the digest listed in the release notes when you need an immutable reference. Each newly packaged upstream tModLoader release now requires a container version bump. Do not construct the older combined container/tModLoader tag format for new releases.
 
+### Docker Hub
+
+The [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
+
+```yaml
+image: crosis47/tmodloader:3.2.0
+```
+
+Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
+
+### Drydock version updates
+
+For a numbered stable image managed by Drydock, add this under the service to limit version updates to stable container tags:
+
+```yaml
+labels:
+  - 'dd.tag.include=^[0-9]+\.[0-9]+\.[0-9]+$$'
+```
+
+The double dollar sign preserves the regex end anchor through Compose interpolation. Review the matching GitHub Release before applying an update.
+
 The [stable 3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
 The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. Updating the container can change both container behavior and the game runtime, so check both versions when troubleshooting client compatibility.
 
-This wiki targets container 3.2.0. Consult the release matching your image when a setting or feature differs from these instructions. Screenshot version labels are examples from the preview server, not the documented container version.
+This wiki targets container 3.2.0. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed README screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
 
 ## Recovery after an update
 

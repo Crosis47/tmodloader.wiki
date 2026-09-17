@@ -7,45 +7,64 @@
 - Writable storage and enough memory for your chosen world and mod pack.
 - Compatible tModLoader clients for everyone joining.
 
-## 1. Download the deployment files
+## 1. Create the Compose file
 
-Clone the project:
+Create an empty folder for your server. Save the following as **`docker-compose.yml`** inside it:
 
-```bash
-git clone https://github.com/Crosis47/tmodloader.git
-cd tmodloader
+```yaml
+services:
+  tmodloader:
+    image: ghcr.io/crosis47/tmodloader:latest
+    restart: unless-stopped
+    stop_grace_period: 2m
+    env_file: .env
+    ports:
+      - "${TMOD_HOST_PORT:-7777}:${TMOD_PORT:-7777}/tcp"
+      - "${TMOD_WEB_HOST_PORT:-8080}:8080/tcp"
+    volumes:
+      - "./data:/data"
+      - "./backups:/backups"
 ```
 
-Alternatively, download [docker-compose.yml](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) and [.env.example](https://github.com/Crosis47/tmodloader/blob/master/.env.example) into the same directory. Save the actual file contents.
+This uses the latest stable image, publishes the game and LAN dashboard ports, and keeps your files in `data` and `backups` beside Compose. Use dedicated writable folders: startup prepares their Linux ownership as UID/GID `1000:1000`. For a fixed version or Docker Hub image, see [Image tags and channels](Updates-and-Storage#image-tags-and-channels).
 
-Copy `.env.example` to `.env`:
+## 2. Create the settings file
 
-```bash
-cp .env.example .env
-```
-
-In Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Run the following Docker commands from that directory.
-
-## 2. Choose your settings
-
-The dashboard is enabled by default. The supplied `.env.example` selects `web` so you can edit game settings in your browser.
-
-For dashboard-managed settings, review these values in `.env`:
+Save this as **`.env`** in the same folder (not `.env.txt`). This starter file enables browser-managed settings; omitted options use the image defaults.
 
 ```dotenv
 TMOD_WEB_ENABLED=1
 TMOD_CONFIG_SOURCE=web
-TMOD_WORLDNAME=Docker
+TMOD_WEB_HOST_PORT=8080
+TMOD_WEB_ORIGIN=
+
+# Game connection and access
+TMOD_HOST_PORT=7777
+TMOD_PORT=7777
+TMOD_MAXPLAYERS=8
 TMOD_PASS=
+
+# First world: size 1/2/3; difficulty 0 Classic, 1 Expert, 2 Master, 3 Journey
+TMOD_WORLDNAME=Docker
+TMOD_WORLDSIZE=3
+TMOD_DIFFICULTY=1
+TMOD_WORLDEVIL=random
+TMOD_WORLDSEED=Docker
+
+# Optional comma-separated Workshop IDs or collection:ID entries
+TMOD_MODS=
+
+# Minutes; 0 disables scheduled backups. Backups briefly stop the game.
+TMOD_BACKUP_INTERVAL=0
+TMOD_BACKUP_KEEP=7
+TMOD_AUTOSAVE_INTERVAL=10
 ```
 
 Choose your world name and game password before starting. An empty `TMOD_PASS` means players do not need a game password. The dashboard admin token is a separate credential.
+
+World size, difficulty, evil, and seed only affect newly generated worlds. The example creates a large Expert world. Use single quotes around a password containing `$` or `#`, for example `TMOD_PASS='your$password#here'`, to preserve it literally.
+
+Prefer the full commented templates? Download [docker-compose.yml](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) and [.env.example](https://github.com/Crosis47/tmodloader/blob/master/.env.example), saving the latter as `.env`, instead of using the starter blocks above. The full Compose template also includes optional secret and custom-configuration mounts.
 
 Environment values seed web settings on first boot. Later changes to saved web settings belong in the dashboard. See [Configuration](Configuration) for the full reference.
 
@@ -53,7 +72,10 @@ For environment-managed settings, use `TMOD_CONFIG_SOURCE=env`. For a server wit
 
 ## 3. Start the container
 
+Open a terminal in the folder containing both files. Check the configuration, then start:
+
 ```bash
+docker compose config --quiet
 docker compose pull
 docker compose up -d
 docker compose logs --tail=100 --follow tmodloader
