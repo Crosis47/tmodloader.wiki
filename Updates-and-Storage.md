@@ -21,6 +21,32 @@ Keep these folders across container replacement. Do not share one live data dire
 4. Keep copies of Compose, `.env`, and externally mounted configuration or secret files.
 5. Arrange for clients to use a compatible tModLoader version and mod selection.
 
+## Startup runtime updates
+
+Since 3.4.0, `TMOD_AUTO_UPDATE=1` checks for supported Terraria 1.4.4 tModLoader releases at startup, independently of image replacement. The image's stable/preview channel is the default; override it with `TMOD_UPDATE_CHANNEL`, or pin an exact supported release with `TMOD_UPDATE_VERSION`. Downgrades require a matching checkpoint; unsupported major Terraria branch migrations are blocked.
+
+A numbered image tag or digest pins the container, not the selected runtime. Set `TMOD_AUTO_UPDATE=0` to keep the selected runtime; this also restores the original in-place Workshop startup behavior. It does not revert an already updated runtime or pin mod versions. Custom server configurations skip automatic runtime updates because their external paths cannot safely be redirected for testing.
+
+The updater caches runtimes and their native .NET installation under `/data/.tmod-control/updates`. It stages Workshop changes in copied game data, checks enabled mods and dependencies, loads or generates a copied world, waits for readiness, and requires a clean exit before selecting the candidate. The live world is not replaced by the test copy. These checks do not prove compatibility throughout gameplay.
+
+Failed downloads or compatibility checks retain the installed runtime and live mods together. If the updated live startup fails its health check, the updater restores the previous runtime and data checkpoint automatically. Dashboard **Apply** operations still refresh selected Workshop mods; the copied-world compatibility gate described here applies to startup updates.
+
+Staging requires free space for three copies of game data plus `TMOD_UPDATE_MIN_FREE_MB` (1024 MiB by default). `TMOD_UPDATE_TEST_TIMEOUT` defaults to 600 seconds; increase it if a large modded world needs longer. A timeout blocks an update. Change these [settings](Configuration#startup-runtime-updates) in `.env` and recreate the container.
+
+### Check and apply from the dashboard
+
+Overview checks releases in the background, with a six-hour cache and a fifteen-minute retry after failed checks. **Check for updates** refreshes the notice, at most once per minute, and does not install anything.
+
+Use **Restart game and apply updates** to review and confirm a game-only restart. It disconnects players, runs the startup update checks, and leaves saved settings drafts unapplied. Follow the progress dialog and confirm healthy startup, the selected world, loaded mods, and a client connection. The dashboard remains available while the game restarts.
+
+### Recover a runtime checkpoint
+
+**Restore previous runtime and data** queues recovery for the next game restart after confirmation. **Restart game and restore checkpoint** performs queued recovery without restarting the container. Worlds, mods, mod configuration, and saved settings revert to the checkpoint, losing progress and saved changes made afterward. Credentials are preserved; Compose values are outside the checkpoint.
+
+Current data is retained in a separate recovery copy until the restored game passes its health check. Successful recovery automatically deletes both recovery copies; failed recovery retains them. Automatic updates are held afterward until **Restart game and apply updates** is selected.
+
+After testing a successful update, the checkpoint deletion control can free space. Review its confirmation: deletion removes that recovery copy and its logs permanently, while keeping the running world, mods, and cached runtimes. Recovery checkpoints and runtime caches are excluded from ordinary backup archives. Keep an independent backup of the data volume for disaster recovery.
+
 ## Update the image
 
 ### Upgrading from 2.x
@@ -49,6 +75,8 @@ Updating an image does not replace your Compose file or `.env`. Compare those fi
 - Since 3.1.0, supplied Compose publishes the dashboard for direct LAN access instead of binding only to localhost. Keep the loopback mapping if you want tunnel-only access. Empty `TMOD_WEB_ORIGIN` supports IP/port access; hostnames and proxies need the settings in [Networking and access](Networking-and-Access).
 - Version 3.1.1 improves first-run validation and fixes creation of world names containing spaces. Existing worlds remain preserved.
 - Version 3.2.0 moves creation and Journey permissions to Worlds, adds world metadata and uptime, and places restore controls inside expanded archive details. Existing global Journey values seed the server defaults; per-world overrides persist with `/data`.
+- Since 3.3.0, Workshop accepts and validates a saved API key, checks dependencies, and Mod configs edits existing files. Worlds supports confirmed deletion of unused worlds, and saved drafts can be cancelled from their review dialog.
+- Since 3.4.0, startup runtime updates are enabled by default even for numbered images. Review the runtime settings and free-space requirements above before restarting an upgraded deployment.
 - World uptime starts being recorded with this feature; prior play sessions are not reconstructed. Backup retention now preserves archives from other builds, which can increase storage use.
 
 Inspect older backups after upgrading. When their tModLoader release matches, you can prepare a verified copy for the current build; unknown or different releases still require the original image. See [Backups and recovery](Backups-and-Recovery#prepare-a-copy-for-another-container-build).
@@ -72,10 +100,12 @@ For a controlled deployment, use a numbered image tag or digest in the Compose `
 
 Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match the container version. The bundled tModLoader version is recorded in release notes and image labels, rather than appended to the tag.
 
+The numbered examples below use [3.4.0](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0), the latest published stable release at the September 22 check.
+
 | Image tag | Selects |
 | --- | --- |
-| `ghcr.io/crosis47/tmodloader:3.2.0` | Numbered stable release 3.2.0 |
-| `ghcr.io/crosis47/tmodloader:3.2.0-preview` | Numbered preview release 3.2.0 |
+| `ghcr.io/crosis47/tmodloader:3.4.0` | Numbered stable release 3.4.0 |
+| `ghcr.io/crosis47/tmodloader:3.4.0-preview` | Numbered preview release 3.4.0 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
 
@@ -84,17 +114,17 @@ Only `latest` and `preview` are updated as moving channel aliases. The `stable` 
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
 ```yaml
-image: ghcr.io/crosis47/tmodloader:3.2.0
+image: ghcr.io/crosis47/tmodloader:3.4.0
 ```
 
-Use the digest listed in the release notes when you need an immutable reference. Each newly packaged upstream tModLoader release now requires a container version bump. Do not construct the older combined container/tModLoader tag format for new releases.
+Use the digest listed in the release notes when you need an immutable reference. Container images publish when the container version changes or a workflow is run manually. Upstream releases are handled by the startup runtime updater; scheduled upstream image-release polling has been removed. Do not construct the older combined container/tModLoader tag format for new releases.
 
 ### Docker Hub
 
-The [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
+The [3.4.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
 
 ```yaml
-image: crosis47/tmodloader:3.2.0
+image: crosis47/tmodloader:3.4.0
 ```
 
 Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
@@ -112,14 +142,14 @@ labels:
 
 The double dollar sign preserves the regex end anchor through Compose interpolation. Review the matching GitHub Release before applying an update.
 
-The [stable 3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0-preview) before selecting preview and coordinate client versions with players.
+The [stable 3.4.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
-The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. Updating the container can change both container behavior and the game runtime, so check both versions when troubleshooting client compatibility.
+The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. The selected persistent runtime can differ from the bundled version after a startup update. Check the actual selected runtime in dashboard diagnostics and logs as well as the image version when troubleshooting client compatibility.
 
-This wiki targets container 3.2.0. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed README screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
+This wiki covers published 3.4.0 behavior and explicitly marked 3.4.1 source changes. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed README screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
 
 ## Recovery after an update
 
-Stop and investigate if the new server cannot load your world or mods. Retain the failed state and backup. Returning to an older image alone does not reverse changes already made to persistent data. Use the original image build and its compatible backup when restoration is needed, following [Backups and recovery](Backups-and-Recovery).
+For runtime-update failures, inspect Overview diagnostics and the checkpoint recovery controls above. Stop and investigate if the server still cannot load your world or mods. Retain the failed state and backup. Returning to an older image alone does not reverse changes already made to persistent data. Use the original image build and its compatible backup when restoration is needed, following [Backups and recovery](Backups-and-Recovery).

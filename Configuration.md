@@ -27,7 +27,7 @@ The custom file supplies native game settings instead of the generated configura
 
 ## Defaults reference
 
-These defaults reflect the **3.2.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.4.1 source** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -41,7 +41,7 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | `TMOD_WEB_ORIGIN` | *(empty)* | Automatically accept the server IP or localhost with its browser port. For a hostname or reverse proxy, set the exact origin, including scheme and non-default port. |
 | `TMOD_WEB_TRUSTED_PROXY` | *(empty)* | Optional single proxy IP as seen by the container. That proxy must overwrite X-Forwarded-For with one client IP, set X-Forwarded-Proto to http or https, and preserve Host. No wildcard or proxy chain. |
 | `TMOD_WEB_TOKEN_FILE` | *(empty)* | Optional path inside the container to an existing Argon2id admin hash file. |
-| `TMOD_WORKSHOP_KEY_FILE` | *(empty)* | Optional Steam API key file inside the container; required for Workshop search. |
+| `TMOD_WORKSHOP_KEY_FILE` | *(empty)* | Optional Steam API key file inside the container for search and dependency checks. A key validated and saved on Workshop takes precedence. |
 
 ## Game network and access
 
@@ -84,6 +84,18 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | `TMOD_BACKUP_KEEP` | `7` | Number of verified backup bundles to keep for this data directory and current build. Cleanup runs only after a successful backup and restart; other-build archives and recovery originals are not pruned. |
 | `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Refuse a backup before stopping the game when /backups has less free space than this threshold. 1024 means 1 GiB. This is not an archive-size estimate; 0 disables the threshold. |
 | `TMOD_AUTOSAVE_INTERVAL` | `10` | Send a save command at this interval. 0 disables scheduled autosaves. Saves update the world in place; they do not create backup archives. |
+
+## Startup runtime updates
+
+These settings are managed through `.env`/Compose even in web mode. Recreate the container after changing them. See [Updates and storage](Updates-and-Storage#startup-runtime-updates) for compatibility tests, restart controls, and recovery.
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `TMOD_AUTO_UPDATE` | `1` | Check and stage supported runtime updates at startup. 0 keeps the selected runtime and uses the original in-place Workshop startup behavior. |
+| `TMOD_UPDATE_CHANNEL` | *(empty)* | Inherit the image's stable/preview channel; set stable or preview explicitly to override. This optional setting is commented out in the template. |
+| `TMOD_UPDATE_VERSION` | *(empty)* | Pin an exact supported tModLoader release. Older versions require checkpoint recovery rather than a downgrade pin. |
+| `TMOD_UPDATE_MIN_FREE_MB` | `1024` | Extra free data-volume space in MiB, beyond space for three copies of game data. |
+| `TMOD_UPDATE_TEST_TIMEOUT` | `600` | Maximum copied-world compatibility test/live readiness wait in seconds. Increase for large modded worlds. |
 
 ## Runtime and diagnostics
 

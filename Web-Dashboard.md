@@ -33,14 +33,15 @@ If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, re
 
 | Section | Purpose |
 | --- | --- |
-| Overview | Read server health, world, players, mods, and pending-action summaries |
+| Overview | Read server health and pending actions; check runtime releases, review diagnostics, and restart or recover the game |
 | Players | Refresh player information, announce messages, and review kick or ban actions |
-| Worlds | Expand world metadata and uptime, open New World, switch worlds, and manage Journey permissions |
+| Worlds | Expand metadata and uptime, create/switch worlds, delete unused worlds, and manage Journey permissions |
 | Backups & recovery | Expand archive details, inspect compatibility, prepare compatible copies, and review restores |
 | Configuration | Edit supported settings in web mode; world creation and Journey controls are on Worlds |
 | Workshop | Look up mods and collections and stage mod selections |
 | Playthroughs | Save and load a world with its mod and world/Journey selections |
 | Mod profiles | Save and load named mod selections |
+| Mod configs | Edit existing mod configuration files, including nested paths, with syntax checks |
 | Interactive console | Read game output and send server commands |
 
 ## Understand the settings workflow
@@ -54,6 +55,16 @@ Set `TMOD_CONFIG_SOURCE=web` to edit managed settings and load selections. `env`
 5. Follow progress until the game returns to a healthy state.
 
 Applying changes restarts the game and disconnects players. Amber cards identify unsaved edits; blue cards identify saved-but-not-applied settings. The attention banner shows a saved-change reminder only when the saved values differ from the running settings. If another session changed settings, refresh and review the current draft before trying again.
+
+The saved-change review dialog also offers **Cancel Changes** to discard the stored draft. Review the listed differences before cancelling; this does not undo direct mod configuration file saves. Settings changes are unavailable during active administration or backup operations.
+
+## Update notices and recovery
+
+Overview provides runtime release checks, blocked-update diagnostics, a collapsed workflow guide, and confirmed game-only update/recovery actions with progress dialogs. **Check for updates** only refreshes release information; **Restart game and apply updates** disconnects players and runs the startup checks without applying saved drafts. See [Updates and storage](Updates-and-Storage#startup-runtime-updates) before proceeding.
+
+The optional **Announce new tModLoader versions in game chat** setting saves immediately without a restart and defaults to off. The administration service checks even with the dashboard closed and announces each newly detected release once while the game is healthy. Toggling the option off and on does not repeat an announcement.
+
+**3.4.1 source:** login can show a newer container-release notice with release notes and deployment guidance. Checks are cached, follow the image's stable/preview channel, and do not interrupt login on failure or displace another open dialog. This is separate from runtime updating: pull the newer image and recreate the container to update the dashboard and container components.
 
 ## Player and console actions
 

@@ -38,6 +38,9 @@ TMOD_CONFIG_SOURCE=web
 TMOD_WEB_HOST_PORT=8080
 TMOD_WEB_ORIGIN=
 
+# Check supported tModLoader runtime updates at startup; 0 keeps selected runtime.
+TMOD_AUTO_UPDATE=1
+
 # Game connection and access
 TMOD_HOST_PORT=7777
 TMOD_PORT=7777
@@ -88,7 +91,7 @@ With the dashboard enabled, game startup waits for initial admin setup:
 3. Enter the setup code and choose an admin token: 8–256 ASCII characters, with no whitespace.
 4. Confirm the token. The form shows validation and matching indicators; **Create token and start server** becomes available when all fields are ready. Submit, then save the token in your password manager.
 
-The game starts automatically after setup. Initial mod downloads and world generation can take several minutes. `Ctrl+C` stops following logs without stopping the container.
+The game starts automatically after setup. Startup runtime updates are enabled by default, including staged mod downloads and a copied-world compatibility test. These checks and initial world generation can take several minutes. Allow space for three copies of game data plus the default 1 GiB reserve. See [Startup runtime updates](Updates-and-Storage#startup-runtime-updates) for version controls and recovery. `Ctrl+C` stops following logs without stopping the container.
 
 An incorrect setup code produces a specific error; recheck the current container logs and retry. If the connection drops, follow the form's recovery guidance. For hostnames, HTTPS proxies, or SSH tunnels, see [Networking and access](Networking-and-Access).
 

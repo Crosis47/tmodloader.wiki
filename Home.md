@@ -15,7 +15,7 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ### Dashboard gallery
 
-Overview, Worlds, Backups, and Workshop screenshots were refreshed from the README gallery on September 17, 2026. They show the 3.2.0 interface with demonstration server data; Workshop uses real public Steam titles and artwork in an illustrative results list. Dialog screenshots are from the September 16 local preview, whose older version label and server values are examples. Select an image to view full size.
+Overview, Worlds, Backups, and Workshop screenshots were refreshed from the README gallery on September 17, 2026. They show the 3.2.0 interface with demonstration server data; Workshop uses real public Steam titles and artwork in an illustrative results list. Dialog screenshots are from the September 16 local preview, whose older version label and server values are examples. These captures predate the 3.3–3.4 update and editing controls described below. Select an image to view full size.
 
 | Server overview | World management | Backups and recovery |
 | :---: | :---: | :---: |
@@ -48,11 +48,11 @@ Overview, Worlds, Backups, and Workshop screenshots were refreshed from the READ
 
 ## Documentation scope
 
-These pages document container version **3.2.0**, checked against project commit `fe639ed` and the published release on September 17, 2026. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages cover the published **3.4.0** release and changes in **3.4.1 source**, checked against local commit `61f923c` and upstream `e316f0f` on September 22, 2026. The latest published stable release at this check was 3.4.0; features marked 3.4.1 require an image containing that release. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
-Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.2.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.2.0) for changes and the bundled tModLoader version.
+Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.4.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0) for changes and the bundled tModLoader version.
 
-Version 3.2.0 adds expandable world details and uptime, Journey defaults and per-world permissions, a running-versus-saved settings review, and backup inspection with verified copies for compatible container builds. World creation and Journey controls now live on **Worlds**; restore actions live inside expanded backup details.
+Recent releases add [startup runtime updates and checkpoint recovery](Updates-and-Storage#startup-runtime-updates), [mod configuration editing and Workshop dependency checks](Mods-and-Workshop), confirmed deletion of unused worlds, and cancellation of saved drafts. Version 3.4.1 source adds a separate container-update notice at dashboard login. Container updates still require pulling an image and recreating the container.
 
 Supported container architectures are Linux AMD64 and ARM64. Players need compatible tModLoader versions and mods. Container versions and bundled tModLoader versions are separate; see [Updates and storage](Updates-and-Storage).
 

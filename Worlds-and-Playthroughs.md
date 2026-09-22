@@ -18,6 +18,10 @@ Expand a world to see its saved dimensions, difficulty, evil, seed, creation dat
 
 Metadata supports world formats 194–279. An unsupported or unreadable header shows an explanation; file details and available world-selection controls remain usable. The list does not verify world integrity or mod compatibility.
 
+## Delete an unused world
+
+Use the world's delete action and review the confirmation before removing it. Running worlds and worlds selected in the saved draft are protected. Switch to another world and clear or change a draft selection before deleting the old one. Keep a verified backup if you may need the world again; a playthrough stores a selection, not a copy of its files.
+
 ## Generation options
 
 [![New World dialog with name, size, difficulty, evil, seed, and review controls](images/dashboard-new-world.png)](images/dashboard-new-world.png)

@@ -17,12 +17,14 @@ Mods explicitly identified as client-only are excluded from the server selection
 ## Lookup versus search
 
 - URL and ID lookup does not require a Steam API key.
-- Workshop catalog search requires a Steam API key.
+- Workshop catalog search and dependency checks require a Steam API key.
 - Saving and loading mod profiles does not require a key.
 
-For search, set `TMOD_WORKSHOP_KEY_FILE` to the key file's path inside the container and enable the corresponding read-only mount in Compose. The supplied example uses `/run/secrets/steam-api-key`. Recreate the container after changing mounts or environment settings.
+On **Workshop**, enter a Steam Web API key and choose **Validate & save key**. The dashboard validates it with Steam, then hides the entry field; use **Replace API key** to change it. The saved key persists across restarts, is encrypted using your admin token, and is excluded from container backups. Changing or resetting the admin token requires entering the Steam key again. A saved dashboard key takes precedence over `TMOD_WORKSHOP_KEY_FILE`.
 
-### Enable Workshop search
+Alternatively, supply a mounted key file as described below. Recreate the container after changing mounts or environment settings.
+
+### Supply a key through Compose
 
 1. Save your Steam Web API key in `secrets/steam-api-key` beside your Compose file. The file should contain only the key; keep it private.
 2. Add this line to `.env`:
@@ -40,6 +42,20 @@ TMOD_WORKSHOP_KEY_FILE=/run/secrets/steam-api-key
 4. Run `docker compose up -d`, then open **Workshop** and search. In web mode, stage your chosen mods, review the saved selection, and apply it to restart the game.
 
 Without a key, use a Workshop item or collection URL/ID through the lookup controls instead.
+
+## Review dependencies
+
+Adding a mod checks Steam's declared requirements, including nested dependencies and collections. Review missing server items in the **Add / Cancel** dialog before staging them; client-only dependencies are excluded. Adding without a key requires acknowledging that dependencies have not been checked. These checks cannot detect undeclared requirements or version conflicts.
+
+Staging does not change the running server. Review and apply the draft when ready to disconnect players and restart. Client-only removal notices remain available across draft edits.
+
+## Edit mod configuration files
+
+Open **Mod configs**, choose an existing file, then **Open / Reload**. Files appear after mods generate them under `/data/tModLoader/ModConfigs`; nested folders are supported and grouped by path.
+
+Edit the UTF-8 content, use **Check syntax**, and choose **Save file**. JSON, YAML, TOML, INI, and XML receive syntax checks; other extensions use text mode. Valid syntax does not guarantee that a mod accepts the values. Saves write directly to disk, separately from the settings draft, and use atomic writes with stale-file protection. If the file changed since loading, reload and reconcile your edits before saving again.
+
+Restart the server to ensure mods load the new values. Keep a backup before editing; cancelling a settings draft does not undo these file saves. Configuration changes are blocked during active administration or backup operations.
 
 ## Download behavior
 

@@ -27,7 +27,13 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 | An `.env` change does not change saved web settings | Web mode preserves saved values over matching environment values. Edit and apply those settings in the dashboard. |
 | Saved settings do not affect the running game | Review and apply the draft, then wait for confirmed healthy startup. |
 | World evil, size, or seed appears unchanged | Generation settings only affect new worlds. Choose an unused world name. |
-| Workshop search asks for a key | Search needs a mounted Steam API key; URL/ID lookup does not. See [Mods and Workshop](Mods-and-Workshop). |
+| Workshop search asks for a key | Search needs a Steam API key validated on Workshop or supplied through a mounted file; URL/ID lookup does not. See [Mods and Workshop](Mods-and-Workshop). |
+| Runtime update is blocked or startup takes longer | Read Overview update diagnostics and compatibility-test logs. Check free data-volume space, Steam/download access, supported release selection, and the test timeout. Failed checks retain the selected runtime and live mods. See [Runtime updates](Updates-and-Storage#startup-runtime-updates). |
+| Game version changed despite a pinned image | Startup runtime updates default to enabled. An image pin does not pin the selected runtime; review TMOD_AUTO_UPDATE and TMOD_UPDATE_VERSION. |
+| Runtime update rolled back or recovery is queued | Follow the checkpoint status and confirmed recovery controls in Overview. Do not delete recovery material to force startup. Automatic updates remain held after recovery until explicitly resumed. |
+| Mod config save reports a conflict | Reload the file and reconcile edits; another process changed it since it was opened. Syntax validation does not validate a mod's supported settings. |
+| Workshop key stops working after an admin-token reset | Re-enter and validate the Steam API key on Workshop. |
+| World deletion is unavailable | Running and draft-selected worlds are protected; switch worlds and review or cancel the saved draft first. |
 | Mods fail while Steam is unavailable | Inspect download errors and offline policy. `use-cache` needs existing cached content; `strict` fails required update checks. |
 | Players cannot connect | Verify healthy game startup, compatible client version/mods, host TCP port publishing, firewall, and router forwarding. |
 | Backup fails before stopping the game | Check writable backup storage and available disk space against `TMOD_BACKUP_MIN_FREE_MB`. |
@@ -54,6 +60,6 @@ Raw console output is retained at `/data/tModLoader/Logs/container-console.log`,
 
 ## Report a problem
 
-Include the image tag or digest, host architecture, game readiness/status, relevant logs, configuration mode, and steps that reproduce the issue. Remove passwords, admin/setup tokens, API keys, and other private information before sharing.
+Include the image tag or digest, actual selected tModLoader runtime, update/recovery status, host architecture, game readiness/status, relevant logs, configuration mode, and steps that reproduce the issue. Remove passwords, admin/setup tokens, API keys, and other private information before sharing.
 
 [Open an issue](https://github.com/Crosis47/tmodloader/issues). Follow the project's [security reporting instructions](https://github.com/Crosis47/tmodloader/blob/master/SECURITY.md) for vulnerabilities.

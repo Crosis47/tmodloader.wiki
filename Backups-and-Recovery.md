@@ -41,11 +41,17 @@ Select an archive name to expand its backup date, world files, last running worl
 
 Check the world-identification source: a newer backup can record **Running settings at backup**, while an older backup may only report **Saved world selection (running world unconfirmed)**. A saved selection is not proof that the world was running when the archive was made.
 
+## Runtime updates and backup compatibility
+
+Since 3.4.0, new backups record the actual selected tModLoader runtime, which can differ from the runtime originally bundled in the image. Compare this runtime when inspecting compatibility; an image tag alone no longer identifies the running game version.
+
+Runtime caches and update checkpoints under `/data/.tmod-control/updates` are excluded from ordinary archives. Keep an independent data-volume backup for disaster recovery. Runtime checkpoint rollback is a separate workflow from archive restore; see [Recover a runtime checkpoint](Updates-and-Storage#recover-a-runtime-checkpoint). The dashboard-saved Workshop key is also excluded from container backups and may need to be entered again after recovery.
+
 ## Prepare a copy for another container build
 
-After inspection, **Prepare for Running Container Version** appears when the archive uses the same tModLoader release as the running container but a different container build. Confirming creates and verifies a separate bundle for the current build, preserving the original archive and the archived world data. The copy records which archive it came from and when it was prepared. Allow enough backup storage for the copy plus the configured free-space reserve.
+After inspection, **Prepare for Running Container Version** appears when the archive uses the same selected tModLoader release as the running server but a different container build. Confirming creates and verifies a separate bundle for the current build, preserving the original archive and the archived world data. The copy records which archive it came from and when it was prepared. Allow enough backup storage for the copy plus the configured free-space reserve.
 
-This does not convert between game releases. Different or unknown tModLoader versions require the matching original image. If recorded tModLoader binary hashes differ, preparation is also rejected even when the version labels match. Inspect an older archive first to recover any available version information.
+This does not convert between game releases. Different or unknown tModLoader versions require the matching original image/runtime environment; an image alone may not reproduce a runtime selected by the updater. If recorded tModLoader binary hashes differ, preparation is also rejected even when the version labels match. Inspect an older archive first to recover any available version information.
 
 ## Restore through the dashboard
 
