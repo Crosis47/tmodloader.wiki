@@ -8,7 +8,7 @@ Open **Backups & recovery** in the dashboard and request a backup. Follow its st
 
 [![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. The refreshed README screenshot shows the 3.2.0 interface with demonstration archives. Select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This September 22 screenshot shows the 3.4.1 interface with a demonstration archive. Select it to view full size.*
 
 From the Docker host:
 

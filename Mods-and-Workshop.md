@@ -2,7 +2,7 @@
 
 [![Steam Workshop search with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
 
-*Reused from the refreshed README gallery: the 3.2.0 Workshop interface with demonstration search results and real public Steam titles and artwork. This is an illustrative selection, not a live authenticated search. Select the image to view full size.*
+*The 3.4.1 Workshop interface with demonstration search results and real public Steam titles and artwork, captured September 22. No live authenticated search was performed. Select the image to view full size.*
 
 ## Choose mods
 
@@ -56,6 +56,10 @@ Open **Mod configs**, choose an existing file, then **Open / Reload**. Files app
 Edit the UTF-8 content, use **Check syntax**, and choose **Save file**. JSON, YAML, TOML, INI, and XML receive syntax checks; other extensions use text mode. Valid syntax does not guarantee that a mod accepts the values. Saves write directly to disk, separately from the settings draft, and use atomic writes with stale-file protection. If the file changed since loading, reload and reconcile your edits before saving again.
 
 Restart the server to ensure mods load the new values. Keep a backup before editing; cancelling a settings draft does not undo these file saves. Configuration changes are blocked during active administration or backup operations.
+
+[![Mod configs page editing a nested example JSON file with a successful syntax check](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
+
+*The 3.4.1 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
 
 ## Download behavior
 

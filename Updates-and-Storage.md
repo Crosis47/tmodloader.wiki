@@ -47,6 +47,10 @@ Current data is retained in a separate recovery copy until the restored game pas
 
 After testing a successful update, the checkpoint deletion control can free space. Review its confirmation: deletion removes that recovery copy and its logs permanently, while keeping the running world, mods, and cached runtimes. Recovery checkpoints and runtime caches are excluded from ordinary backup archives. Keep an independent backup of the data volume for disaster recovery.
 
+[![Runtime update panel after a successful update with restore and checkpoint deletion controls](images/dashboard-runtime-updates.png)](images/dashboard-runtime-updates.png)
+
+*The 3.4.1 interface with a demonstration completed update and retained recovery checkpoint. No runtime update or recovery was performed for this capture. Select it to view full size.*
+
 ## Update the image
 
 ### Upgrading from 2.x
@@ -100,12 +104,12 @@ For a controlled deployment, use a numbered image tag or digest in the Compose `
 
 Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match the container version. The bundled tModLoader version is recorded in release notes and image labels, rather than appended to the tag.
 
-The numbered examples below use [3.4.0](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0), the latest published stable release at the September 22 check.
+The numbered examples below use [3.4.1](https://github.com/Crosis47/tmodloader/releases/tag/3.4.1), the latest published stable release at the September 22 check.
 
 | Image tag | Selects |
 | --- | --- |
-| `ghcr.io/crosis47/tmodloader:3.4.0` | Numbered stable release 3.4.0 |
-| `ghcr.io/crosis47/tmodloader:3.4.0-preview` | Numbered preview release 3.4.0 |
+| `ghcr.io/crosis47/tmodloader:3.4.1` | Numbered stable release 3.4.1 |
+| `ghcr.io/crosis47/tmodloader:3.4.1-preview` | Numbered preview release 3.4.1 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
 
@@ -114,17 +118,17 @@ Only `latest` and `preview` are updated as moving channel aliases. The `stable` 
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
 ```yaml
-image: ghcr.io/crosis47/tmodloader:3.4.0
+image: ghcr.io/crosis47/tmodloader:3.4.1
 ```
 
 Use the digest listed in the release notes when you need an immutable reference. Container images publish when the container version changes or a workflow is run manually. Upstream releases are handled by the startup runtime updater; scheduled upstream image-release polling has been removed. Do not construct the older combined container/tModLoader tag format for new releases.
 
 ### Docker Hub
 
-The [3.4.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
+The [3.4.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.1) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
 
 ```yaml
-image: crosis47/tmodloader:3.4.0
+image: crosis47/tmodloader:3.4.1
 ```
 
 Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
@@ -142,13 +146,13 @@ labels:
 
 The double dollar sign preserves the regex end anchor through Compose interpolation. Review the matching GitHub Release before applying an update.
 
-The [stable 3.4.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.4.0-preview) before selecting preview and coordinate client versions with players.
+The [stable 3.4.1 release](https://github.com/Crosis47/tmodloader/releases/tag/3.4.1) packages tModLoader **v2026.07.3.0**. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.4.1-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
 The container project has its own version in `VERSION`. Release notes and image labels identify its bundled tModLoader version; the `-preview` tag suffix identifies preview builds. The selected persistent runtime can differ from the bundled version after a startup update. Check the actual selected runtime in dashboard diagnostics and logs as well as the image version when troubleshooting client compatibility.
 
-This wiki covers published 3.4.0 behavior and explicitly marked 3.4.1 source changes. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed README screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
+This wiki targets published container 3.4.1. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed 3.4.1 screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
 
 ## Recovery after an update
 

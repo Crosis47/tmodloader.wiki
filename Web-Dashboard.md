@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. The refreshed README screenshot shows the 3.2.0 interface with demonstration server data. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This September 22 screenshot shows the 3.4.1 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
 
 ## Replace a forgotten admin token
 
@@ -64,7 +64,11 @@ Overview provides runtime release checks, blocked-update diagnostics, a collapse
 
 The optional **Announce new tModLoader versions in game chat** setting saves immediately without a restart and defaults to off. The administration service checks even with the dashboard closed and announces each newly detected release once while the game is healthy. Toggling the option off and on does not repeat an announcement.
 
-**3.4.1 source:** login can show a newer container-release notice with release notes and deployment guidance. Checks are cached, follow the image's stable/preview channel, and do not interrupt login on failure or displace another open dialog. This is separate from runtime updating: pull the newer image and recreate the container to update the dashboard and container components.
+**Since 3.4.1:** login can show a newer container-release notice with release notes and deployment guidance. Checks are cached, follow the image's stable/preview channel, and do not interrupt login on failure or displace another open dialog. This is separate from runtime updating: pull the newer image and recreate the container to update the dashboard and container components.
+
+[![Container update notice showing installed and available versions and a release-notes link](images/dashboard-container-update.png)](images/dashboard-container-update.png)
+
+*The 3.4.1 notification interface with simulated installed/available versions. This illustrates the notice, not a live update check. Select it to view full size.*
 
 ## Player and console actions
 
