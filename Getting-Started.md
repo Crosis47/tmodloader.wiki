@@ -63,7 +63,7 @@ TMOD_BACKUP_KEEP=7
 TMOD_AUTOSAVE_INTERVAL=10
 ```
 
-Choose your world name and game password before starting. An empty `TMOD_PASS` means players do not need a game password. The dashboard admin token is a separate credential.
+Choose your world name and game password before starting. An empty `TMOD_PASS` means players do not need a game password. The dashboard admin token is a separate credential. In web mode, you can later [change or remove the game password](Configuration#change-the-game-password) through Configuration.
 
 World size, difficulty, evil, and seed only affect newly generated worlds. The example creates a large Expert world. Use single quotes around a password containing `$` or `#`, for example `TMOD_PASS='your$password#here'`, to preserve it literally.
 
@@ -91,7 +91,7 @@ With the dashboard enabled, game startup waits for initial admin setup:
 3. Enter the setup code and choose an admin token: 8–256 ASCII characters, with no whitespace.
 4. Confirm the token. The form shows validation and matching indicators; **Create token and start server** becomes available when all fields are ready. Submit, then save the token in your password manager.
 
-The game starts automatically after setup. Startup runtime updates are enabled by default, including staged mod downloads and a copied-world compatibility test. These checks and initial world generation can take several minutes. Allow space for three copies of game data plus the default 1 GiB reserve. See [Startup runtime updates](Updates-and-Storage#startup-runtime-updates) for version controls and recovery. `Ctrl+C` stops following logs without stopping the container.
+The game starts automatically after setup. From 3.5.0, the first launch downloads tModLoader and its matching native .NET runtime into `/data`; internet access is required even with `TMOD_AUTO_UPDATE=0`. Later launches reuse the persistent installation. Startup runtime updates are enabled by default, including staged mod downloads and a copied-world compatibility test. These checks and initial world generation can take several minutes. Allow space for three copies of game data plus the default 1 GiB reserve. See [Startup runtime updates](Updates-and-Storage#startup-runtime-updates) for version controls and recovery. `Ctrl+C` stops following logs without stopping the container.
 
 An incorrect setup code produces a specific error; recheck the current container logs and retry. If the connection drops, follow the form's recovery guidance. For hostnames, HTTPS proxies, or SSH tunnels, see [Networking and access](Networking-and-Access).
 

@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This September 22 screenshot shows the 3.4.1 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This September 24 screenshot shows the 3.5.0 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
 
 ## Replace a forgotten admin token
 
@@ -34,7 +34,7 @@ If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, re
 | Section | Purpose |
 | --- | --- |
 | Overview | Read server health and pending actions; check runtime releases, review diagnostics, and restart or recover the game |
-| Players | Refresh player information, announce messages, and review kick or ban actions |
+| Players | Search server/world join history, review address bans or unbans, refresh connected players, and announce messages |
 | Worlds | Expand metadata and uptime, create/switch worlds, delete unused worlds, and manage Journey permissions |
 | Backups & recovery | Expand archive details, inspect compatibility, prepare compatible copies, and review restores |
 | Configuration | Edit supported settings in web mode; world creation and Journey controls are on Worlds |
@@ -68,7 +68,23 @@ The optional **Announce new tModLoader versions in game chat** setting saves imm
 
 [![Container update notice showing installed and available versions and a release-notes link](images/dashboard-container-update.png)](images/dashboard-container-update.png)
 
-*The 3.4.1 notification interface with simulated installed/available versions. This illustrates the notice, not a live update check. Select it to view full size.*
+*The 3.5.0 notification interface with simulated installed/available versions. This illustrates the notice, not a live update check. Select it to view full size.*
+
+## Player history and address bans
+
+The Players page records character names across the server and on the currently loaded world, with visit counts and first/last join dates. Search covers the full history; paging controls appear when more records are available. Tracking runs with the game even when the dashboard is closed or disabled. It begins when the feature is installed and does not reconstruct earlier visits.
+
+Records are grouped by character name. Expand a multi-address entry to review each observed connection and its ban state. Names can be reused or changed, and addresses can be shared or change; these records do not identify verified accounts or unique people. Direct-IP connections do not provide verified account names.
+
+Use **Ban IP** beside a recorded target to review and confirm blocking future connections, even after the player has left. A history ban does not disconnect an existing session; use the connected-player Kick control for that. **Unban IP** confirms removal of that address from the native ban list while other banned addresses remain blocked. IP bans affect everyone sharing an address and can be bypassed by changing addresses. A name without a captured connection identifier cannot be banned offline. Custom server configurations require manual ban-list management.
+
+The server-only `ContainerCharacters` helper captures joins and addresses; clients do not install an extra mod. If it cannot load, English join announcements (`TMOD_LANGUAGE=en-US`) provide name-only history. Its build log is `/data/.tmod-control/character-bridge/build.log`.
+
+World history follows the world's internal GUID across switches and file renames. A new world with the same filename has separate history; copies of the same world share its identity. Unsupported world formats retain server-wide history only. Records persist in `/data/.tmod-control/player-history.sqlite3` and survive container recreation and world restores. Ordinary world backups exclude this database; see [Backups and recovery](Backups-and-Recovery).
+
+[![Players page showing server and world history, observed addresses, and per-address ban controls](images/dashboard-players.png)](images/dashboard-players.png)
+
+*The 3.5.0 Players interface with fictional characters and documentation-only addresses. No live player query or moderation action was performed. Select it to view full size.*
 
 ## Player and console actions
 

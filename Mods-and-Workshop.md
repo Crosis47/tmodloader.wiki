@@ -1,8 +1,8 @@
 # Mods and Workshop
 
-[![Steam Workshop search with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
+[![Steam Workshop running selection with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
 
-*The 3.4.1 Workshop interface with demonstration search results and real public Steam titles and artwork, captured September 22. No live authenticated search was performed. Select the image to view full size.*
+*The 3.5.0 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured September 24. No live authenticated search was performed. Select the image to view full size.*
 
 ## Choose mods
 
@@ -43,6 +43,10 @@ TMOD_WORKSHOP_KEY_FILE=/run/secrets/steam-api-key
 
 Without a key, use a Workshop item or collection URL/ID through the lookup controls instead.
 
+## Show the running selection
+
+Use **Show current mods** on Workshop to display the running selection as cards. Remove an item from its card to stage a draft, then review and apply when ready to restart. If Steam metadata is unavailable, fallback cards keep the Workshop ID and removal control available. The running selection and saved draft can differ until changes are applied.
+
 ## Review dependencies
 
 Adding a mod checks Steam's declared requirements, including nested dependencies and collections. Review missing server items in the **Add / Cancel** dialog before staging them; client-only dependencies are excluded. Adding without a key requires acknowledging that dependencies have not been checked. These checks cannot detect undeclared requirements or version conflicts.
@@ -59,7 +63,7 @@ Restart the server to ensure mods load the new values. Keep a backup before edit
 
 [![Mod configs page editing a nested example JSON file with a successful syntax check](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
 
-*The 3.4.1 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
+*The 3.5.0 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
 
 ## Download behavior
 

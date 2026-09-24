@@ -8,7 +8,7 @@ Open **Backups & recovery** in the dashboard and request a backup. Follow its st
 
 [![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This September 22 screenshot shows the 3.4.1 interface with a demonstration archive. Select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This September 24 screenshot shows the 3.5.0 interface with a demonstration archive. Select it to view full size.*
 
 From the Docker host:
 
@@ -43,7 +43,9 @@ Check the world-identification source: a newer backup can record **Running setti
 
 ## Runtime updates and backup compatibility
 
-Since 3.4.0, new backups record the actual selected tModLoader runtime, which can differ from the runtime originally bundled in the image. Compare this runtime when inspecting compatibility; an image tag alone no longer identifies the running game version.
+Since 3.4.0, new backups record the actual selected tModLoader runtime, which is installed separately from the image in 3.5.0 and later. Compare this runtime when inspecting compatibility; an image tag alone no longer identifies the running game version.
+
+Player history at `/data/.tmod-control/player-history.sqlite3` is excluded from ordinary world backups and is not cleared by a world restore. Preserve the full data volume, or copy the database with the server stopped, when migrating the entire server.
 
 Runtime caches and update checkpoints under `/data/.tmod-control/updates` are excluded from ordinary archives. Keep an independent data-volume backup for disaster recovery. Runtime checkpoint rollback is a separate workflow from archive restore; see [Recover a runtime checkpoint](Updates-and-Storage#recover-a-runtime-checkpoint). The dashboard-saved Workshop key is also excluded from container backups and may need to be entered again after recovery.
 

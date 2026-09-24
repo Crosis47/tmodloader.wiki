@@ -19,6 +19,16 @@ docker compose up -d
 
 A plain container restart does not import a changed Compose environment. In web mode, recreating the container does not replace saved web values with new environment values.
 
+## Change the game password
+
+In web mode, open **Configuration → Server password** and choose **Change password** or **Remove password**. Enter a new value when changing it, then **Save staged settings**, review the saved draft, and **Review & apply**. Applying restarts the game and disconnects players. **Keep existing password** leaves any saved password draft unchanged.
+
+The password is hidden and is never returned by the settings API. A saved dashboard password, including an empty value, overrides `TMOD_PASS` and `TMOD_PASS_FILE` on later starts. Removing the password lets players join without one. This does not change the dashboard admin token. In env mode, manage the password through the environment or mounted password file; custom configurations supply it in their own file.
+
+[![Server password section showing the change-password option and a hidden new value](images/dashboard-password.png)](images/dashboard-password.png)
+
+*The 3.5.0 Configuration interface with a demonstration password entry. No live password was changed. Select the image to view full size.*
+
 ## Custom server configuration
 
 Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional mount from the [full Compose template](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
@@ -27,7 +37,7 @@ The custom file supplies native game settings instead of the generated configura
 
 ## Defaults reference
 
-These defaults reflect the **3.4.1** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.5.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -51,7 +61,7 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | `TMOD_PORT` | `7777` | Game listener inside the container; Compose maps the host port to this port. |
 | `TMOD_USECONFIGFILE` | `No` | Yes uses the mounted customconfig.txt; No uses generated server configuration. |
 | `TMOD_MOTD` | `A tModLoader server powered by Docker!` | Message displayed to players when they join the server. |
-| `TMOD_PASS` | *(empty)* | Game password; empty or N/A disables the password. Separate from the admin token. |
+| `TMOD_PASS` | *(empty)* | Initial game password; empty or N/A disables it. Saved web passwords take precedence. Separate from the admin token. |
 | `TMOD_PASS_FILE` | *(empty)* | Optional game-password file path inside the container; mount the file separately. |
 | `TMOD_MAXPLAYERS` | `8` | Maximum simultaneous players allowed, from 1 to 255. |
 | `TMOD_LANGUAGE` | `en-US` | Language code for server messages, such as en-US. |
@@ -91,7 +101,7 @@ These settings are managed through `.env`/Compose even in web mode. Recreate the
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_AUTO_UPDATE` | `1` | Check and stage supported runtime updates at startup. 0 keeps the selected runtime and uses the original in-place Workshop startup behavior. |
+| `TMOD_AUTO_UPDATE` | `1` | Check and stage supported runtime updates at startup. 0 keeps an installed runtime and uses in-place Workshop startup behavior; first installation still requires internet access. |
 | `TMOD_UPDATE_CHANNEL` | *(empty)* | Inherit the image's stable/preview channel; set stable or preview explicitly to override. This optional setting is commented out in the template. |
 | `TMOD_UPDATE_VERSION` | *(empty)* | Pin an exact supported tModLoader release. Older versions require checkpoint recovery rather than a downgrade pin. |
 | `TMOD_UPDATE_MIN_FREE_MB` | `1024` | Extra free data-volume space in MiB, beyond space for three copies of game data. |
