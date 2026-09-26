@@ -66,3 +66,9 @@ Raw console output is retained at `/data/tModLoader/Logs/container-console.log`,
 Include the image tag or digest, actual selected tModLoader runtime, update/recovery status, host architecture, game readiness/status, relevant logs, configuration mode, and steps that reproduce the issue. Remove passwords, admin/setup tokens, API keys, and other private information before sharing.
 
 [Open an issue](https://github.com/Crosis47/tmodloader/issues). Follow the project's [security reporting instructions](https://github.com/Crosis47/tmodloader/blob/master/SECURITY.md) for vulnerabilities.
+
+## Maintenance schedules and console retention
+
+If a schedule does not run, check Configuration → Scheduling, the saved-change review, game health, and active backup or administration work. Saved drafts must be applied. Calendar times use the configured timezone; Overview displays the next restart in your local time. A restart warning starts at the scheduled time, then waits the configured delay.
+
+Console archive defaults are 30 days and 512 MiB; setting either limit to `0` disables that limit. Active console output rotates at 64 MiB by default (`TMOD_LOG_ROTATE_MB`, 1–1024). Current and previous console logs, game logs, and player history are excluded from archive cleanup. Keep separate copies when longer-term diagnostics are needed.

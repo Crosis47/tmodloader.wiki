@@ -51,7 +51,7 @@ After testing a successful update, the checkpoint deletion control can free spac
 
 [![Runtime update panel after a successful update with restore and checkpoint deletion controls](images/dashboard-runtime-updates.png)](images/dashboard-runtime-updates.png)
 
-*The 3.5.0 interface with a demonstration completed update and retained recovery checkpoint. No runtime update or recovery was performed for this capture. Select it to view full size.*
+*The 3.6.0 interface with a demonstration completed update and retained recovery checkpoint. No runtime update or recovery was performed for this capture. Select it to view full size.*
 
 ## Update the image
 
@@ -83,6 +83,7 @@ Updating an image does not replace your Compose file or `.env`. Compare those fi
 - Version 3.2.0 moves creation and Journey permissions to Worlds, adds world metadata and uptime, and places restore controls inside expanded archive details. Existing global Journey values seed the server defaults; per-world overrides persist with `/data`.
 - Since 3.3.0, Workshop accepts and validates a saved API key, checks dependencies, and Mod configs edits existing files. Worlds supports confirmed deletion of unused worlds, and saved drafts can be cancelled from their review dialog.
 - Since 3.4.0, startup runtime updates are enabled by default even for numbered images. Review the runtime settings and free-space requirements above before restarting an upgraded deployment.
+- In 3.6.0, use `TMOD_MODS` for the combined Workshop selection; separate legacy download/enable controls are removed. Review [Scheduling](Configuration#scheduling) and console retention defaults when upgrading.
 - Since 3.5.0, first startup installs the game runtime into persistent storage. Player history begins with this feature and survives world switches and restores; preserve the full data volume when migrating it.
 - World uptime starts being recorded with this feature; prior play sessions are not reconstructed. Backup retention now preserves archives from other builds, which can increase storage use.
 
@@ -107,12 +108,12 @@ For a controlled deployment, use a numbered image tag or digest in the Compose `
 
 Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match the container version. The tag identifies the container tools. Since 3.5.0, release notes identify the default runtime channel; no game runtime is bundled.
 
-The numbered examples below use [3.5.0](https://github.com/Crosis47/tmodloader/releases/tag/3.5.0), the latest published stable release at the September 24 check.
+The numbered examples below use [3.6.0](https://github.com/Crosis47/tmodloader/releases/tag/3.6.0), the latest published stable release at the September 26 check.
 
 | Image tag | Selects |
 | --- | --- |
-| `ghcr.io/crosis47/tmodloader:3.5.0` | Numbered stable release 3.5.0 |
-| `ghcr.io/crosis47/tmodloader:3.5.0-preview` | Numbered preview release 3.5.0 |
+| `ghcr.io/crosis47/tmodloader:3.6.0` | Numbered stable release 3.6.0 |
+| `ghcr.io/crosis47/tmodloader:3.6.0-preview` | Numbered preview release 3.6.0 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
 
@@ -121,17 +122,17 @@ Only `latest` and `preview` are updated as moving channel aliases. The `stable` 
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
 ```yaml
-image: ghcr.io/crosis47/tmodloader:3.5.0
+image: ghcr.io/crosis47/tmodloader:3.6.0
 ```
 
 Use the digest listed in the release notes when you need an immutable reference. Container images publish when the container version changes or a workflow is run manually. Upstream releases are handled by the startup runtime updater; scheduled upstream image-release polling has been removed. Do not construct the older combined container/tModLoader tag format for new releases.
 
 ### Docker Hub
 
-The [3.5.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.5.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
+The [3.6.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.6.0) also provides a verified AMD64/ARM64 image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader). To use it, replace only the Compose image line:
 
 ```yaml
-image: crosis47/tmodloader:3.5.0
+image: crosis47/tmodloader:3.6.0
 ```
 
 Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
@@ -149,13 +150,13 @@ labels:
 
 The double dollar sign preserves the regex end anchor through Compose interpolation. Review the matching GitHub Release before applying an update.
 
-The [stable 3.5.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.5.0) installs the newest supported stable tModLoader release on first startup unless an exact supported version is selected. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.5.0-preview) before selecting preview and coordinate client versions with players.
+The [stable 3.6.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.6.0) installs the newest supported stable tModLoader release on first startup unless an exact supported version is selected. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.6.0-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
 The container project has its own version in `VERSION`. Release notes identify the default runtime channel; the `-preview` tag suffix identifies preview builds. Runtime files are installed into persistent storage separately from the image. Check the actual selected runtime in dashboard diagnostics and logs as well as the image version when troubleshooting client compatibility.
 
-This wiki targets published container 3.5.0. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed 3.5.0 screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
+This wiki targets published container 3.6.0. Consult the release matching your image when a setting or feature differs from these instructions. The refreshed 3.6.0 screenshots use demonstration data; older dialog captures retain their preview labels. Screenshot values are examples, not evidence of a running deployment.
 
 ## Recovery after an update
 

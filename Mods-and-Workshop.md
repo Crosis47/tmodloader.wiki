@@ -2,7 +2,9 @@
 
 [![Steam Workshop running selection with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
 
-*The 3.5.0 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured September 24. No live authenticated search was performed. Select the image to view full size.*
+*The 3.6.0 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured September 26. No live authenticated search was performed. Select the image to view full size.*
+
+In 3.6.0, separate legacy mod download and enable environment controls have been removed. Use `TMOD_MODS` for the combined Workshop selection.
 
 ## Choose mods
 
@@ -63,7 +65,7 @@ Restart the server to ensure mods load the new values. Keep a backup before edit
 
 [![Mod configs page editing a nested example JSON file with a successful syntax check](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
 
-*The 3.5.0 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
+*The 3.6.0 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
 
 ## Download behavior
 

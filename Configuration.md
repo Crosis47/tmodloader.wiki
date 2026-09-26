@@ -21,13 +21,13 @@ A plain container restart does not import a changed Compose environment. In web 
 
 ## Change the game password
 
-In web mode, open **Configuration → Server password** and choose **Change password** or **Remove password**. Enter a new value when changing it, then **Save staged settings**, review the saved draft, and **Review & apply**. Applying restarts the game and disconnects players. **Keep existing password** leaves any saved password draft unchanged.
+In web mode, open **Configuration → Server configuration → Server password** and choose **Change password** or **Remove password**. Enter a new value when changing it, then **Save staged settings**, review the saved draft, and **Review & apply**. Applying restarts the game and disconnects players. **Keep existing password** leaves any saved password draft unchanged.
 
 The password is hidden and is never returned by the settings API. A saved dashboard password, including an empty value, overrides `TMOD_PASS` and `TMOD_PASS_FILE` on later starts. Removing the password lets players join without one. This does not change the dashboard admin token. In env mode, manage the password through the environment or mounted password file; custom configurations supply it in their own file.
 
 [![Server password section showing the change-password option and a hidden new value](images/dashboard-password.png)](images/dashboard-password.png)
 
-*The 3.5.0 Configuration interface with a demonstration password entry. No live password was changed. Select the image to view full size.*
+*The 3.6.0 Configuration interface with a demonstration password entry. No live password was changed. Select the image to view full size.*
 
 ## Custom server configuration
 
@@ -35,9 +35,25 @@ Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional 
 
 The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
 
+## Scheduling
+
+In web mode, open **Configuration → Scheduling** to manage **Backup scheduling & retention**, **Autosave**, and **Scheduled restarts**. Save staged settings, review the differences, and apply them to activate the schedule. In env mode, edit the corresponding `.env` values and recreate the container.
+
+Backup and restart modes are Disabled, Every X minutes, Every X days, Daily, Weekly, and Monthly. Calendar modes use a 24-hour time and an IANA timezone such as `America/New_York`; the next-run status also shows your browser's local time. Monthly days beyond the end of a month use its last day. When daylight saving time changes, repeated times use the first occurrence and missing times shift forward by the clock-change gap.
+
+For example, select Daily backups at `03:00` in `UTC`, and Weekly restarts on Sunday at `04:00` in `America/New_York`. These are independent schedules. Restarts wait for a healthy game and other operations to finish. The scheduled time starts the warning; the game saves and stops after the configured delay. Scheduled restarts preserve running settings and the installed runtime without applying drafts or checking updates. Players disconnect during backups and restarts; autosave keeps them connected.
+
+Restart countdown values are remaining seconds, such as `300,60,10`; values above the warning delay are skipped. An empty countdown disables countdown announcements, and an empty restart message omits the initial announcement. On Overview, review **Postpone restart** or **Skip once / cancel countdown** before saving starts. Postpone accepts 1–1440 minutes; skip affects this occurrence or cancels a manual countdown while keeping the recurring schedule. See [immediate controls](Web-Dashboard#save-and-restart-controls).
+
+Autosave defaults to every 10 minutes. Its message can be empty for silent saves; autosave does not create a backup archive. Docker shutdown uses a separate warning message and delay. Keep `stop_grace_period` longer than shutdown delay plus shutdown timeout and overhead.
+
+[![Configuration Scheduling showing backup, autosave, and restart settings](images/dashboard-scheduling.png)](images/dashboard-scheduling.png)
+
+*The 3.6.0 Scheduling interface captured September 26 with demonstration daily backups and weekly restarts. No live schedule was changed. Select the image to view full size.*
+
 ## Defaults reference
 
-These defaults reflect the **3.5.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.6.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -90,10 +106,32 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_BACKUP_INTERVAL` | `0` | 0 disables scheduled backups. 1440 runs approximately every 24 hours. The interval resets on container start or after a manual backup. |
+| `TMOD_BACKUP_INTERVAL` | `0` | Minutes between backups in interval mode; 0 disables that mode. 1440 runs approximately every 24 hours. The interval resets on container start or after a manual backup. |
 | `TMOD_BACKUP_KEEP` | `7` | Number of verified backup bundles to keep for this data directory and current build. Cleanup runs only after a successful backup and restart; other-build archives and recovery originals are not pruned. |
 | `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Refuse a backup before stopping the game when /backups has less free space than this threshold. 1024 means 1 GiB. This is not an archive-size estimate; 0 disables the threshold. |
 | `TMOD_AUTOSAVE_INTERVAL` | `10` | Send a save command at this interval. 0 disables scheduled autosaves. Saves update the world in place; they do not create backup archives. |
+| `TMOD_BACKUP_MODE` | `interval` | Choose disabled, minutes, every X days, daily, weekly, or monthly. Interval mode preserves the existing backup interval. Cold backups disconnect players, save, archive, and restart the game. |
+| `TMOD_BACKUP_DAYS` | `7` | Used in days mode. Each day is 24 hours. The timer resets on container startup, configuration apply, and after any backup attempt. |
+| `TMOD_BACKUP_WEEKDAY` | `sunday` | Used for weekly backups at the selected backup time and timezone. |
+| `TMOD_BACKUP_MONTHDAY` | `1` | Used for monthly backups. Choose 1 through 31; shorter months use their last day. |
+| `TMOD_BACKUP_TIME` | `03:00` | Daily, weekly, and monthly backups use this 24-hour HH:MM time. Busy or unhealthy servers defer the backup. |
+| `TMOD_BACKUP_TIMEZONE` | `UTC` | Use UTC or an IANA timezone such as America/New_York. Missing daylight-saving times shift forward; repeated times use their first occurrence. |
+| `TMOD_AUTOSAVE_MESSAGE` | `Scheduled world save starting.` | Chat message sent before each scheduled save. Leave empty to save silently. The autosave interval controls the schedule; 0 disables scheduled saves. Save the draft and apply to activate changes. |
+
+## Scheduled restarts
+
+| Setting | Default | Purpose |
+| --- | --- | --- |
+| `TMOD_RESTART_MODE` | `disabled` | Choose disabled (default), minutes, every X days, daily, weekly, or monthly. Save the draft and apply to activate changes. Busy or unhealthy servers defer the restart until ready. |
+| `TMOD_RESTART_INTERVAL` | `0` | Used in interval mode only. 0 disables interval restarts; 1440 is approximately every 24 hours. The timer resets whenever the game starts, including after backups or applying settings. |
+| `TMOD_RESTART_DAYS` | `7` | Used in every-X-days mode. Enter 1 through 3650; each day is exactly 24 hours. The timer resets whenever the game starts, including after backups or applying settings. It does not use the calendar time or timezone. |
+| `TMOD_RESTART_WEEKDAY` | `sunday` | Used in weekly mode. Choose the weekday on which the restart warning begins, at the selected time in the selected timezone. |
+| `TMOD_RESTART_MONTHDAY` | `1` | Used in monthly mode. Choose 1 through 31. If a month has fewer days, use its last day: 31 becomes February 28 or 29, for example. |
+| `TMOD_RESTART_TIME` | `04:00` | Used for daily, weekly, and monthly schedules. Enter HH:MM in 24-hour format, such as 04:00, in the restart timezone below. The warning starts at this time; the game stops after the warning delay. |
+| `TMOD_RESTART_TIMEZONE` | `UTC` | Used for daily, weekly, and monthly schedules. Use UTC or an IANA timezone such as America/New_York. A skipped daylight-saving time shifts forward by the clock-change gap; a repeated time runs at its first occurrence only. |
+| `TMOD_RESTART_DELAY` | `60` | Wait after the scheduled restart announcement before saving and stopping the game. Default: 60; 0 restarts immediately. This delay is separate from the Docker shutdown warning delay. |
+| `TMOD_RESTART_COUNTDOWN` | `300,60,10` | Comma-separated remaining times, such as 300,60,10. Warnings longer than the restart delay are skipped. Leave empty to disable countdown chat messages; the initial announcement is controlled separately. |
+| `TMOD_RESTART_MESSAGE` | `Scheduled server restart soon. Please prepare to disconnect.` | Chat message sent when a scheduled restart becomes due, before the warning delay. Leave empty to omit the announcement. Players will still disconnect when the game restarts. |
 
 ## Startup runtime updates
 
@@ -112,13 +150,17 @@ These settings are managed through `.env`/Compose even in web mode. Recreate the
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `TMOD_SHUTDOWN_MESSAGE` | `Server is shutting down NOW!` | Chat message sent to players when Docker requests a graceful container shutdown. |
-| `TMOD_SHUTDOWN_TIMEOUT` | `90` | How long to wait after requesting a save-and-exit before forced termination. Keep Docker’s stop_grace_period longer than this value plus shutdown overhead. |
+| `TMOD_SHUTDOWN_TIMEOUT` | `90` | How long to wait after requesting a save-and-exit before forced termination. Keep Docker’s stop_grace_period longer than this value plus `TMOD_SHUTDOWN_DELAY` and shutdown overhead. |
 | `TMOD_LOG_LEVEL` | `normal` | quiet reduces routine output; normal shows standard output; debug shows detailed output. Complete raw output remains in the persistent console log. |
 | `TMOD_CRASH_LOG_LINES` | `200` | Number of raw console lines replayed when the game fails. 0 disables crash replay; debug already shows raw output. |
 | `TMOD_SECURE` | `0` | 0 disables Terraria’s additional cheat checks; 1 enables them. This is not authentication or a firewall. |
 | `TMOD_NPCSTREAM` | `60` | Controls NPC streaming to clients, from 0 to 1000. Leave the default unless tuning network behavior. |
 | `TMOD_UPNP` | `0` | 0 disables automatic router port mapping; 1 requests it. Docker port publishing and firewall rules still need host configuration. |
 | `TMOD_PRIORITY` | `1` | Server scheduling priority, from 0 (realtime) to 5 (idle). Lower values request higher priority; container permissions may limit this. Prefer the default unless diagnosing performance. |
+| `TMOD_SHUTDOWN_DELAY` | `3` | Wait after the shutdown announcement before requesting save-and-exit when Docker stops the container. Default: 3; 0 skips the delay. Keep Docker stop_grace_period longer than this delay plus the graceful shutdown timeout and shutdown overhead. Dashboard restarts and backups use their own stop flow. |
+| `TMOD_LOG_RETENTION_DAYS` | `30` | Remove archived console logs older than this many days. Default: 30; 0 disables age-based cleanup. The current and previous console logs and tModLoader own logs are kept. |
+| `TMOD_LOG_HISTORY_MAX_MB` | `512` | Remove oldest archived console logs until history fits this budget. Default: 512; 0 disables the size limit. Current and previous console logs are separate from this budget. |
+| `TMOD_LOG_ROTATE_MB` | `64` | Rotate the current console log at this size so one long server session cannot grow it indefinitely. Default: 64. Cleanup runs at startup, rotation, and periodically while output is received. |
 
 ## Journey permissions
 
@@ -144,7 +186,7 @@ All Journey permissions use `0` for locked, `1` for host only, and `2` for every
 
 ## Runtime notes
 
-- `TMOD_SHUTDOWN_TIMEOUT` is in seconds. Keep Compose `stop_grace_period` longer than this value plus shutdown overhead; the supplied file uses two minutes for the default 90-second timeout.
+- `TMOD_SHUTDOWN_TIMEOUT` is in seconds. Keep Compose `stop_grace_period` longer than this value plus `TMOD_SHUTDOWN_DELAY` and shutdown overhead; the supplied file uses two minutes for the default 90-second timeout.
 - `TMOD_LOG_LEVEL` accepts `quiet`, `normal`, or `debug`. `TMOD_CRASH_LOG_LINES` controls how many raw console lines are replayed on game failure; `0` disables replay.
 - `TMOD_SECURE` enables additional game cheat checks with `1`; it does not provide authentication or firewall protection.
 - `TMOD_NPCSTREAM` controls NPC streaming range. Keep its default unless investigating network behavior.
