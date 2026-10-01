@@ -33,7 +33,7 @@ The password is hidden and is never returned by the settings API. A saved dashbo
 
 Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional mount from the [full Compose template](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
 
-The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
+The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_HOST_PORT` with the supplied Compose file, which passes that value to the game as `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
 
 ## Scheduling
 
@@ -53,7 +53,7 @@ Autosave defaults to every 10 minutes. Its message can be empty for silent saves
 
 ## Defaults reference
 
-These defaults reflect the **3.6.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.7.2** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -63,6 +63,8 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | --- | --- | --- |
 | `TMOD_WEB_ENABLED` | `1` | 1 enables the dashboard and first-run admin setup; 0 disables both. |
 | `TMOD_CONFIG_SOURCE` | `web` | Template default: saved dashboard settings. Set env for environment-managed settings; env is also the fallback if omitted. |
+| `TMOD_WEB_PORT` | `8080` | Dashboard listener inside the container, from 1 to 65535. Managed outside the dashboard; recreate after changing it and update the mapping. |
+| `TMOD_HEALTH_START_PERIOD` | `60s` | Supplied Compose startup grace period. Use 30m for slow headless first-start downloads or world generation. |
 | `TMOD_WEB_HOST_PORT` | `8080` | Dashboard port published on the Docker host for LAN access by supplied Compose. |
 | `TMOD_WEB_ORIGIN` | *(empty)* | Automatically accept the server IP or localhost with its browser port. For a hostname or reverse proxy, set the exact origin, including scheme and non-default port. |
 | `TMOD_WEB_TRUSTED_PROXY` | *(empty)* | Optional single proxy IP as seen by the container. That proxy must overwrite X-Forwarded-For with one client IP, set X-Forwarded-Proto to http or https, and preserve Host. No wildcard or proxy chain. |
@@ -73,14 +75,15 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_HOST_PORT` | `7777` | TCP game port players connect to on the Docker host. |
-| `TMOD_PORT` | `7777` | Game listener inside the container; Compose maps the host port to this port. |
+| `TMOD_HOST_PORT` | `7777` | Supplied Compose uses this for both the published TCP game port and internal listener, passing it as TMOD_PORT. |
 | `TMOD_USECONFIGFILE` | `No` | Yes uses the mounted customconfig.txt; No uses generated server configuration. |
 | `TMOD_MOTD` | `A tModLoader server powered by Docker!` | Message displayed to players when they join the server. |
 | `TMOD_PASS` | *(empty)* | Initial game password; empty or N/A disables it. Saved web passwords take precedence. Separate from the admin token. |
 | `TMOD_PASS_FILE` | *(empty)* | Optional game-password file path inside the container; mount the file separately. |
 | `TMOD_MAXPLAYERS` | `8` | Maximum simultaneous players allowed, from 1 to 255. |
 | `TMOD_LANGUAGE` | `en-US` | Language code for server messages, such as en-US. |
+
+`TMOD_PORT` remains supported for the internal game listener (image default `7777`) with custom or older Compose mappings. The current template omits it from `.env` because Compose sets it from `TMOD_HOST_PORT`; a separate `.env` value does not override that explicit mapping.
 
 ## World selection and generation
 

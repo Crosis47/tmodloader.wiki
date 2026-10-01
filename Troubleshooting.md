@@ -11,6 +11,16 @@ docker compose logs --tail=200 tmodloader
 
 Use dashboard Overview and **Backups & recovery** for health, pending changes, and recovery guidance. A running container does not by itself mean the game is ready.
 
+## Container health
+
+From 3.7.0, Docker's container probe accepts pending admin setup while the dashboard responds. After setup, both dashboard availability and game readiness are required. With the dashboard disabled, it checks the game directly. The game probe checks the process, startup log, and TCP listener without opening player connections. A healthy container waiting for setup is not yet a playable server.
+
+The default startup grace period is 60 seconds, with checks every 30 seconds and three retries. For slow headless first-start downloads or world generation, set `TMOD_HEALTH_START_PERIOD=30m` in `.env` with the current Compose template and recreate the container. An older Compose file needs the matching `healthcheck.start_period` override. Increasing the grace period does not fix persistent startup errors; inspect the logs. Docker's `restart: unless-stopped` policy does not by itself restart a running container solely because its health status becomes unhealthy.
+
+For an unhealthy game, correct the logged cause and review **Restart now** on Overview. **View game controls** in Backups & recovery opens the same controls. Interrupted restores and active operations still prevent conflicting work.
+
+Version 3.7.2 also includes a server-only TCP listener lifecycle fix for the listener stopping after anonymous connections fill the server. Update the container image and recreate it to receive this helper change; updating only the tModLoader runtime does not replace container components. Clients do not need to install the helper.
+
 ## Common symptoms
 
 | Symptom | Check and next step |

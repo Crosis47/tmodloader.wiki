@@ -18,9 +18,13 @@ services:
     restart: unless-stopped
     stop_grace_period: 2m
     env_file: .env
+    environment:
+      TMOD_PORT: ${TMOD_HOST_PORT:-7777}
+    healthcheck:
+      start_period: ${TMOD_HEALTH_START_PERIOD:-60s}
     ports:
-      - "${TMOD_HOST_PORT:-7777}:${TMOD_PORT:-7777}/tcp"
-      - "${TMOD_WEB_HOST_PORT:-8080}:8080/tcp"
+      - "${TMOD_HOST_PORT:-7777}:${TMOD_HOST_PORT:-7777}/tcp"
+      - "${TMOD_WEB_HOST_PORT:-8080}:${TMOD_WEB_PORT:-8080}/tcp"
     volumes:
       - "./data:/data"
       - "./backups:/backups"
@@ -35,7 +39,9 @@ Save this as **`.env`** in the same folder (not `.env.txt`). This starter file e
 ```dotenv
 TMOD_WEB_ENABLED=1
 TMOD_CONFIG_SOURCE=web
+TMOD_WEB_PORT=8080
 TMOD_WEB_HOST_PORT=8080
+TMOD_HEALTH_START_PERIOD=60s
 TMOD_WEB_ORIGIN=
 
 # Check supported tModLoader runtime updates at startup; 0 keeps selected runtime.
@@ -43,7 +49,6 @@ TMOD_AUTO_UPDATE=1
 
 # Game connection and access
 TMOD_HOST_PORT=7777
-TMOD_PORT=7777
 TMOD_MAXPLAYERS=8
 TMOD_PASS=
 
@@ -94,6 +99,8 @@ With the dashboard enabled, game startup waits for initial admin setup:
 The game starts automatically after setup. From 3.5.0, the first launch downloads tModLoader and its matching native .NET runtime into `/data`; internet access is required even with `TMOD_AUTO_UPDATE=0`. Later launches reuse the persistent installation. Startup runtime updates are enabled by default, including staged mod downloads and a copied-world compatibility test. These checks and initial world generation can take several minutes. Allow space for three copies of game data plus the default 1 GiB reserve. See [Startup runtime updates](Updates-and-Storage#startup-runtime-updates) for version controls and recovery. `Ctrl+C` stops following logs without stopping the container.
 
 An incorrect setup code produces a specific error; recheck the current container logs and retry. If the connection drops, follow the form's recovery guidance. For hostnames, HTTPS proxies, or SSH tunnels, see [Networking and access](Networking-and-Access).
+
+Docker health checks accept pending dashboard setup, so a healthy container at that stage does not mean the game is running. After setup, health requires both a responding dashboard and a ready game; headless deployments check the game directly. For long headless first-start downloads or world generation, set `TMOD_HEALTH_START_PERIOD=30m` before starting. See [Container health](Troubleshooting#container-health).
 
 ## 4. Join the game
 

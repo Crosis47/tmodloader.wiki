@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This September 26 screenshot shows the 3.6.0 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This October 1 screenshot shows the 3.7.2 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
 
 ## Appearance
 
@@ -29,6 +29,8 @@ Use the header's sun/moon switch for light or dark mode and **Theme** for Slate 
 Overview provides **Save now** and **Restart now**. Save sends a live-world save command; check console output for completion. It does not create a backup. Restart asks for confirmation, warns players with the configured countdown, saves, and restarts the game while preserving running settings and runtime. It does not apply a saved draft or check for updates.
 
 The next restart and countdown status appear with these controls. **Postpone restart** and **Skip once / cancel countdown** require review and are available before saving starts. They adjust one occurrence; the recurring schedule stays configured. Busy operations and unhealthy game state defer scheduled work. Follow status until the game is healthy again. Configure recurring work in [Configuration → Scheduling](Configuration#scheduling).
+
+Since 3.7.1, **Restart now** also retries startup when the game is unhealthy, using current data and runtime. Inspect the logs and correct the cause first. **Backups & recovery → View game controls** opens these same controls. Active operations and interrupted restores remain protected. **Save now** requires a healthy game.
 
 ## Replace a forgotten admin token
 
@@ -75,6 +77,8 @@ The saved-change review dialog also offers **Cancel Changes** to discard the sto
 ## Update notices and recovery
 
 Overview provides runtime release checks, blocked-update diagnostics, a collapsed workflow guide, and confirmed game-only update/recovery actions with progress dialogs. **Check for updates** only refreshes release information; **Restart game and apply updates** disconnects players and runs the startup checks without applying saved drafts. See [Updates and storage](Updates-and-Storage#startup-runtime-updates) before proceeding.
+
+When a runtime update is available, **Release notes** in the update panel and **Read release notes** in the notice link to the matching upstream tModLoader release. A newer successful check clears an earlier release-discovery warning; compatibility and recovery failures remain visible until resolved. Completed settings-apply dialogs no longer reopen on login; active operations still show progress and completion.
 
 The optional **Announce new tModLoader versions in game chat** setting saves immediately without a restart and defaults to off. The administration service checks even with the dashboard closed and announces each newly detected release once while the game is healthy. Toggling the option off and on does not repeat an announcement.
 

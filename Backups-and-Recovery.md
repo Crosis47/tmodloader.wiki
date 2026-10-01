@@ -8,7 +8,7 @@ Open **Backups & recovery** in the dashboard and request a backup. Follow its st
 
 [![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This September 26 screenshot shows the 3.6.0 interface with a demonstration archive. Select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This October 1 screenshot shows the 3.7.2 interface with a demonstration archive. Select it to view full size.*
 
 From the Docker host:
 
@@ -74,7 +74,7 @@ The dashboard restore preserves the current admin credential. Original data is r
 
 ## Interrupted restore or failed startup
 
-Inspect the recovery status and logs. Use the dashboard startup retry after correcting the reported startup problem.
+Inspect the recovery status and logs. After correcting the reported startup problem, select **View game controls** under Recovery progress, then review **Restart now** on Overview. Since 3.7.1 this can retry an unhealthy game with the current data and runtime. Active operations and interrupted restores still block conflicting actions.
 
 If `/data/.tmod-control/restore-pending` exists, a restore was interrupted. Keep the game stopped and preserve that marker and the retained original directory for manual recovery. Do not remove the marker simply to force startup; it guards partially replaced data.
 

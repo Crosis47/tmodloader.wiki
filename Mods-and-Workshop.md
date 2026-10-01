@@ -2,7 +2,9 @@
 
 [![Steam Workshop running selection with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
 
-*The 3.6.0 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured September 26. No live authenticated search was performed. Select the image to view full size.*
+*The 3.7.2 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured October 1. No live authenticated search was performed. Select the image to view full size.*
+
+**Show current mods** displays the running selection without reloading the Configuration editor. Since 3.7.2 its status message clears when you leave Workshop, and late lookup messages stay on that page.
 
 In 3.6.0, separate legacy mod download and enable environment controls have been removed. Use `TMOD_MODS` for the combined Workshop selection.
 

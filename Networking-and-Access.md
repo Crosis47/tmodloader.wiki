@@ -4,10 +4,10 @@
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_HOST_PORT` | `7777` | Port players use on the Docker host |
-| `TMOD_PORT` | `7777` | Game listener inside the container |
+| `TMOD_HOST_PORT` | `7777` | Published and internal game port with supplied Compose |
+| `TMOD_PORT` | `7777` | Internal game listener; supplied Compose sets it from TMOD_HOST_PORT |
 
-Compose maps the host port to the internal port using TCP. For internet connections, forward the host port on the router and allow it through the host firewall. Players connect to the Docker host's reachable address, not the container's internal address.
+Since 3.7.0, supplied Compose uses `TMOD_HOST_PORT` on both sides of the TCP mapping and passes it into the container as `TMOD_PORT`. Older or custom mappings with separate ports remain supported. For internet connections, forward the host port on the router and allow it through the host firewall. Players connect to the Docker host's reachable address, not the container's internal address.
 
 `TMOD_UPNP=1` requests automatic router mapping but does not replace Docker port publishing or host firewall configuration.
 
@@ -24,7 +24,7 @@ Leave `TMOD_WEB_ORIGIN` empty when browsing to a literal server IP or `localhost
 To restrict the host listener to loopback, replace the dashboard port mapping in Compose with:
 
 ```yaml
-- "127.0.0.1:${TMOD_WEB_HOST_PORT:-8080}:8080/tcp"
+- "127.0.0.1:${TMOD_WEB_HOST_PORT:-8080}:${TMOD_WEB_PORT:-8080}/tcp"
 ```
 
 For a remote host with SSH access, run this on your own computer, replacing `your-server` with your SSH destination:
@@ -50,7 +50,9 @@ TMOD_WEB_HOST_PORT=8081
 TMOD_WEB_ORIGIN=
 ```
 
-Then run `docker compose up -d` and open the server IP or localhost on port 8081. The container's dashboard listener remains port 8080. If you explicitly configured an origin, update its port to match the browser URL.
+Then run `docker compose up -d` and open the server IP or localhost on port 8081. The container's dashboard listener remains at its default port 8080 unless `TMOD_WEB_PORT` is also changed. If you explicitly configured an origin, update its port to match the browser URL.
+
+To change the internal listener, set `TMOD_WEB_PORT` (1–65535); the current Compose template maps `TMOD_WEB_HOST_PORT` to it automatically. Older Compose files must replace their fixed container port with `${TMOD_WEB_PORT:-8080}`. Reverse proxies connecting directly to the container must use the new internal port. The browser origin still uses the published/proxy URL, not the internal port. Recreate the container after changing either port.
 
 ## Multiple servers
 
@@ -60,9 +62,8 @@ A second deployment can use:
 
 ```dotenv
 TMOD_HOST_PORT=7778
-TMOD_PORT=7777
 TMOD_WEB_HOST_PORT=8081
 TMOD_WEB_ORIGIN=
 ```
 
-Players join that server on port 7778. Internal game ports can be reused by separate containers. Never point both servers at the same live data directory.
+Players join that server on port 7778, and the supplied Compose file also sets its internal game listener to 7778. Custom Compose deployments may still reuse an internal game port with distinct host mappings. Never point both servers at the same live data directory.
