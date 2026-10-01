@@ -13,7 +13,22 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 
 ## Guides
 
-### Dashboard gallery
+### Browse the wiki
+
+| Guide | What you will find |
+| --- | --- |
+| [Getting started](Getting-Started) | Docker deployment, first-run setup, and joining |
+| [Configuration](Configuration) | Environment settings, web mode, and defaults |
+| [Web dashboard](Web-Dashboard) | Admin access, staged changes, players, and console |
+| [Worlds and playthroughs](Worlds-and-Playthroughs) | World creation, switching, and saved selections |
+| [Mods and Workshop](Mods-and-Workshop) | IDs, collections, search, caching, and profiles |
+| [Backups and recovery](Backups-and-Recovery) | Scheduling, verification, restore, and recovery |
+| [Networking and access](Networking-and-Access) | Game ports, remote dashboard access, and multiple servers |
+| [Updates and storage](Updates-and-Storage) | Persistent data, image updates, and rollback preparation |
+| [Troubleshooting](Troubleshooting) | Symptoms, diagnostics, and next steps |
+
+<details>
+<summary>Dashboard gallery</summary>
 
 Overview, Backups, Workshop, and the runtime-update panel were refreshed from local 3.7.2 source `8d7ca0b` on October 1, 2026, using demonstration data. Worlds, Players, Configuration, Scheduling, the light theme, the mod editor, and the container-update notice retain their September 26 captures from 3.6.0. Workshop uses real public Steam titles and artwork in an illustrative running selection. The container notice simulates an older installed version to illustrate the new notification. New World, Journey, and restore-review dialogs remain September 16 preview examples. These images do not represent live server tests. Select an image to view full size.
 
@@ -47,19 +62,7 @@ Overview, Backups, Workshop, and the runtime-update panel were refreshed from lo
 | [![Scheduling with daily backups, autosave, and weekly restarts](images/dashboard-scheduling.png)](images/dashboard-scheduling.png) | [![Overview with the Forest palette in light mode](images/dashboard-theme-light.png)](images/dashboard-theme-light.png) |
 | [Scheduling guide](Configuration#scheduling) | [Appearance guide](Web-Dashboard#appearance) |
 
-### Browse the wiki
-
-| Guide | What you will find |
-| --- | --- |
-| [Getting started](Getting-Started) | Docker deployment, first-run setup, and joining |
-| [Configuration](Configuration) | Environment settings, web mode, and defaults |
-| [Web dashboard](Web-Dashboard) | Admin access, staged changes, players, and console |
-| [Worlds and playthroughs](Worlds-and-Playthroughs) | World creation, switching, and saved selections |
-| [Mods and Workshop](Mods-and-Workshop) | IDs, collections, search, caching, and profiles |
-| [Backups and recovery](Backups-and-Recovery) | Scheduling, verification, restore, and recovery |
-| [Networking and access](Networking-and-Access) | Game ports, remote dashboard access, and multiple servers |
-| [Updates and storage](Updates-and-Storage) | Persistent data, image updates, and rollback preparation |
-| [Troubleshooting](Troubleshooting) | Symptoms, diagnostics, and next steps |
+</details>
 
 ## Documentation scope
 
