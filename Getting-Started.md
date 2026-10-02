@@ -19,12 +19,13 @@ services:
     stop_grace_period: 2m
     env_file: .env
     environment:
-      TMOD_PORT: ${TMOD_HOST_PORT:-7777}
+      TMOD_PORT: ${TMOD_PORT:-${TMOD_HOST_PORT:-7777}}
+      TMOD_WEB_PORT: ${TMOD_WEB_PORT:-${TMOD_WEB_HOST_PORT:-8080}}
     healthcheck:
       start_period: ${TMOD_HEALTH_START_PERIOD:-60s}
     ports:
-      - "${TMOD_HOST_PORT:-7777}:${TMOD_HOST_PORT:-7777}/tcp"
-      - "${TMOD_WEB_HOST_PORT:-8080}:${TMOD_WEB_PORT:-8080}/tcp"
+      - "${TMOD_PORT:-${TMOD_HOST_PORT:-7777}}:${TMOD_PORT:-${TMOD_HOST_PORT:-7777}}/tcp"
+      - "${TMOD_WEB_PORT:-${TMOD_WEB_HOST_PORT:-8080}}:${TMOD_WEB_PORT:-${TMOD_WEB_HOST_PORT:-8080}}/tcp"
     volumes:
       - "./data:/data"
       - "./backups:/backups"
@@ -38,9 +39,7 @@ Save this as **`.env`** in the same folder (not `.env.txt`). This starter file e
 
 ```dotenv
 TMOD_WEB_ENABLED=1
-TMOD_CONFIG_SOURCE=web
 TMOD_WEB_PORT=8080
-TMOD_WEB_HOST_PORT=8080
 TMOD_HEALTH_START_PERIOD=60s
 TMOD_WEB_ORIGIN=
 
@@ -48,7 +47,7 @@ TMOD_WEB_ORIGIN=
 TMOD_AUTO_UPDATE=1
 
 # Game connection and access
-TMOD_HOST_PORT=7777
+TMOD_PORT=7777
 TMOD_MAXPLAYERS=8
 TMOD_PASS=
 
@@ -76,7 +75,33 @@ Prefer the full commented templates? Download [docker-compose.yml](https://githu
 
 Environment values seed web settings on first boot. Later changes to saved web settings belong in the dashboard. See [Configuration](Configuration) for the full reference.
 
-For environment-managed settings, use `TMOD_CONFIG_SOURCE=env`. For a server without the dashboard or its setup step, also set `TMOD_WEB_ENABLED=0`.
+With the WebUI enabled, saved settings take precedence by default. Explicit `TMOD_CONFIG_SOURCE=env` remains available for monitoring-only deployments.
+
+### Install without the WebUI
+
+For 3.7.3, `TMOD_WEB_ENABLED=0` is the required switch. Include `TMOD_CONFIG_SOURCE=env` as shown below for compatibility with older 3.7.2 deployments. Replace the starter `.env` above with this example and customize your world, mods, and password:
+
+```dotenv
+TMOD_WEB_ENABLED=0
+TMOD_CONFIG_SOURCE=env
+TMOD_PORT=7777
+TMOD_HEALTH_START_PERIOD=60s
+TMOD_WORLDNAME=Docker
+TMOD_MODS=
+TMOD_PASS=
+TMOD_MAXPLAYERS=8
+TMOD_WORLDSIZE=3
+TMOD_DIFFICULTY=1
+TMOD_WORLDEVIL=random
+TMOD_WORLDSEED=Docker
+TMOD_AUTOSAVE_INTERVAL=10
+TMOD_BACKUP_INTERVAL=0
+TMOD_BACKUP_KEEP=7
+```
+
+Only the mode switch is required on 3.7.3; the other entries make the intended deployment explicit. This example selects no Workshop mods, no game password, and no scheduled backups. Before reusing existing data, replace `Docker` with the existing world name and supply the intended mod selection and password. Do not expect previously saved WebUI values to carry over while the WebUI is disabled. See [required environment settings](Configuration#required-environment-variables-without-the-webui).
+
+No dashboard setup is needed. You can remove the dashboard port mapping from Compose. Follow the startup commands below and check game readiness in the logs. Keep the 60-second health grace period unless measured startup time warrants a longer one. Re-enabling web-managed mode restores saved WebUI precedence, so review those saved settings first.
 
 ## 3. Start the container
 
@@ -100,7 +125,7 @@ The game starts automatically after setup. From 3.5.0, the first launch download
 
 An incorrect setup code produces a specific error; recheck the current container logs and retry. If the connection drops, follow the form's recovery guidance. For hostnames, HTTPS proxies, or SSH tunnels, see [Networking and access](Networking-and-Access).
 
-Docker health checks accept pending dashboard setup, so a healthy container at that stage does not mean the game is running. After setup, health requires both a responding dashboard and a ready game; headless deployments check the game directly. For long headless first-start downloads or world generation, set `TMOD_HEALTH_START_PERIOD=30m` before starting. See [Container health](Troubleshooting#container-health).
+Docker health checks accept pending dashboard setup, so a healthy container at that stage does not mean the game is running. After setup, health requires both a responding dashboard and a ready game; headless deployments check the game directly. Keep `TMOD_HEALTH_START_PERIOD=60s` unless measured startup time requires more grace; increase it only as needed. See [Container health](Troubleshooting#container-health).
 
 ## 4. Join the game
 
@@ -108,7 +133,7 @@ Docker health checks accept pending dashboard setup, so a healthy container at t
 docker compose ps
 ```
 
-Wait for a healthy server, then connect through tModLoader using the Docker host's address and port `7777`, or your configured `TMOD_HOST_PORT`. Internet players need the game TCP port allowed through the host firewall and forwarded by the router.
+Wait for a healthy server, then connect through tModLoader using the Docker host's address and port `7777`, or your configured `TMOD_PORT`. Internet players need the game TCP port allowed through the host firewall and forwarded by the router.
 
 ## 5. Protect your progress
 

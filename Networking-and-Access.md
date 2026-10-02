@@ -4,10 +4,9 @@
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_HOST_PORT` | `7777` | Published and internal game port with supplied Compose |
-| `TMOD_PORT` | `7777` | Internal game listener; supplied Compose sets it from TMOD_HOST_PORT |
+| `TMOD_PORT` | `7777` | Published and internal game port with current Compose |
 
-Since 3.7.0, supplied Compose uses `TMOD_HOST_PORT` on both sides of the TCP mapping and passes it into the container as `TMOD_PORT`. Older or custom mappings with separate ports remain supported. For internet connections, forward the host port on the router and allow it through the host firewall. Players connect to the Docker host's reachable address, not the container's internal address.
+The 3.7.3 Compose template uses `TMOD_PORT` for both the listener and published game port. `TMOD_HOST_PORT` is a compatibility fallback only when the recommended value is unset or empty. Older or custom mappings with separate ports remain supported. For internet connections, forward the host port on the router and allow it through the host firewall. Players connect to the Docker host's reachable address, not the container's internal address.
 
 `TMOD_UPNP=1` requests automatic router mapping but does not replace Docker port publishing or host firewall configuration.
 
@@ -24,7 +23,7 @@ Leave `TMOD_WEB_ORIGIN` empty when browsing to a literal server IP or `localhost
 To restrict the host listener to loopback, replace the dashboard port mapping in Compose with:
 
 ```yaml
-- "127.0.0.1:${TMOD_WEB_HOST_PORT:-8080}:${TMOD_WEB_PORT:-8080}/tcp"
+- "127.0.0.1:${TMOD_WEB_PORT:-${TMOD_WEB_HOST_PORT:-8080}}:${TMOD_WEB_PORT:-${TMOD_WEB_HOST_PORT:-8080}}/tcp"
 ```
 
 For a remote host with SSH access, run this on your own computer, replacing `your-server` with your SSH destination:
@@ -46,13 +45,13 @@ Keep the backend reachable only by the intended proxy or local clients. A proxy 
 For access on port 8081, set:
 
 ```dotenv
-TMOD_WEB_HOST_PORT=8081
+TMOD_WEB_PORT=8081
 TMOD_WEB_ORIGIN=
 ```
 
-Then run `docker compose up -d` and open the server IP or localhost on port 8081. The container's dashboard listener remains at its default port 8080 unless `TMOD_WEB_PORT` is also changed. If you explicitly configured an origin, update its port to match the browser URL.
+Then run `docker compose up -d` and open the server IP or localhost on port 8081. The current Compose file changes both the published and internal dashboard ports to 8081. If you explicitly configured an origin, update its port to match the browser URL.
 
-To change the internal listener, set `TMOD_WEB_PORT` (1–65535); the current Compose template maps `TMOD_WEB_HOST_PORT` to it automatically. Older Compose files must replace their fixed container port with `${TMOD_WEB_PORT:-8080}`. Reverse proxies connecting directly to the container must use the new internal port. The browser origin still uses the published/proxy URL, not the internal port. Recreate the container after changing either port.
+Set `TMOD_WEB_PORT` (1–65535) for the dashboard port. `TMOD_WEB_HOST_PORT` is only a compatibility fallback when it is unset or empty. Older Compose files must replace their fixed container port with `${TMOD_WEB_PORT:-8080}`. Reverse proxies connecting directly to the container must use the new internal port. The browser origin still uses the published/proxy URL, not the internal port. Recreate the container after changing either port.
 
 ## Multiple servers
 
@@ -61,8 +60,8 @@ Use a separate deployment directory and Compose project for each server, with it
 A second deployment can use:
 
 ```dotenv
-TMOD_HOST_PORT=7778
-TMOD_WEB_HOST_PORT=8081
+TMOD_PORT=7778
+TMOD_WEB_PORT=8081
 TMOD_WEB_ORIGIN=
 ```
 

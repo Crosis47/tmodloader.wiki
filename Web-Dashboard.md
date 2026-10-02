@@ -62,7 +62,7 @@ If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, re
 
 ## Understand the settings workflow
 
-Set `TMOD_CONFIG_SOURCE=web` to edit managed settings and load selections. `env` mode still allows monitoring, console, and backup controls.
+In 3.7.3, enabling the WebUI selects web-managed settings by default; saved values take precedence over environment values. Explicit `TMOD_CONFIG_SOURCE=env` retains monitoring, console, and backup controls while managing game settings through the environment. Disabling WebUI makes environment settings authoritative even if a stale source value says web. See [configuration modes](Configuration#choose-who-manages-settings) for the 3.7.2 compatibility setting.
 
 1. Edit a value or select a world/mod selection.
 2. Save or stage the changes. Unsaved edits have not yet been stored.

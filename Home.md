@@ -4,6 +4,8 @@ Run a modded Terraria server in Docker and manage worlds, Workshop mods, players
 
 This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader), an independently maintained container project. It is not the upstream tModLoader development wiki and is not affiliated with Re-Logic or the tModLoader team.
 
+[**Report a container issue**](https://github.com/Crosis47/tmodloader/issues/new/choose) — for installation, dashboard, backup, or container problems. Include the details listed in [Report a problem](Troubleshooting#report-a-problem).
+
 ## Start here
 
 1. [Install and start your server](Getting-Started).
@@ -66,9 +68,11 @@ Overview, Backups, Workshop, and the runtime-update panel were refreshed from lo
 
 ## Documentation scope
 
-These pages document published container version **3.7.2**, checked against published release notes and local source `8d7ca0b` on October 1, 2026. Stable and preview 3.7.2 releases are available. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default, and the supplied `.env.example` selects browser-managed settings (`TMOD_CONFIG_SOURCE=web`). Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages document container version **3.7.3**, checked against source `6cfdc7c` on October 2, 2026. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default. The 3.7.3 template selects settings management from WebUI enablement and no longer requires `TMOD_CONFIG_SOURCE`; explicit env remains a monitoring-only option. Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
-Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.7.2 release](https://github.com/Crosis47/tmodloader/releases/tag/3.7.2) for changes and the default runtime channel. The game and native .NET runtime are downloaded into persistent storage on first startup.
+See [install without the WebUI](Getting-Started#install-without-the-webui) and [required environment settings](Configuration#required-environment-variables-without-the-webui) for the settings precedence rules and a copyable setup. Dashboard files are unchanged, so the existing version-labeled screenshots remain applicable.
+
+Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.7.3 release](https://github.com/Crosis47/tmodloader/releases/tag/3.7.3) for changes and the default runtime channel. The game and native .NET runtime are downloaded into persistent storage on first startup.
 
 Versions 3.7.0–3.7.2 add [configurable dashboard ports and revised Compose game-port settings](Networking-and-Access), [container health checks](Troubleshooting#container-health), unhealthy-game restart controls, and upstream release-note links. They also fix the server TCP listener lifecycle and prevent stale Workshop messages or completed apply dialogs from interrupting later work.
 

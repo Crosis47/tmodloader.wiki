@@ -4,26 +4,46 @@ The deployment uses `.env` beside `docker-compose.yml`. The [commented configura
 
 ## Choose who manages settings
 
-| Mode | Behavior |
+| Configuration | Which settings win |
 | --- | --- |
-| `TMOD_CONFIG_SOURCE=env` | Environment values manage game settings. Recreate the container after editing `.env`. |
-| `TMOD_CONFIG_SOURCE=web` | Environment values seed initial settings. Saved dashboard values then override matching environment values, including intentionally empty values. Save, review, and apply changes in the dashboard. |
+| `TMOD_WEB_ENABLED=0` | Environment values and image defaults; saved WebUI settings and passwords are ignored in 3.7.3. |
+| `TMOD_WEB_ENABLED=1`, configuration source omitted or `web` | Saved WebUI values override matching environment values, including empty strings. Environment values seed settings not yet saved. |
+| `TMOD_WEB_ENABLED=1` and explicit `TMOD_CONFIG_SOURCE=env` | Compatibility option for monitoring-only deployments: environment manages game settings and the dashboard cannot edit them. |
 
-The dashboard is independently controlled by `TMOD_WEB_ENABLED`, which defaults to `1` since **3.0.0**. First startup waits for dashboard admin setup before starting the game. Set it to `0` to disable the dashboard and setup step for unattended game-only startup. The supplied `.env.example` selects `TMOD_CONFIG_SOURCE=web`; the application falls back to `env` when the variable is omitted. Set `env` explicitly for environment-managed settings.
+The WebUI defaults to enabled. New deployments no longer need `TMOD_CONFIG_SOURCE`; omit it to follow WebUI enablement. With web-managed settings, save, review, and apply changes in the dashboard. Ports, mounts, and startup runtime-update settings remain managed outside it.
 
-Docker port mappings, mounts, credential inputs, and configuration mode remain managed outside the dashboard. After editing `.env` or Compose:
+After editing `.env` or Compose, run `docker compose up -d`. A plain restart does not import a changed environment. Recreating the container in web mode does not replace saved values with environment values.
 
-```bash
-docker compose up -d
+## Required environment variables without the WebUI
+
+On 3.7.3, the only mode switch required to run without the dashboard is `TMOD_WEB_ENABLED=0`. Saved WebUI settings and the saved game password are ignored, even if an older `.env` still contains `TMOD_CONFIG_SOURCE=web`. No admin token or setup code is required. Unspecified settings use image defaults; they do not inherit your previous dashboard choices.
+
+For a configuration that also works on 3.7.2, use both lines:
+
+```dotenv
+TMOD_WEB_ENABLED=0
+TMOD_CONFIG_SOURCE=env
 ```
 
-A plain container restart does not import a changed Compose environment. In web mode, recreating the container does not replace saved web values with new environment values.
+Before switching an existing server, put its intended settings into `.env`:
+
+| Setting to review | What to supply |
+| --- | --- |
+| `TMOD_WORLDNAME` | Exact existing world filename without its extension; otherwise the default Docker world may load or be created. |
+| `TMOD_MODS` | The server's Workshop IDs or collection:ID entries. Do not rely on the saved dashboard selection. |
+| `TMOD_PASS` or `TMOD_PASS_FILE` | Intended game password or mounted password file. An empty password allows joining without one. |
+| `TMOD_PORT` | Intended game port; current Compose uses it for both listener and publication. |
+| Backup, autosave, restart, and Journey settings | Explicit values for any behavior that differs from image defaults. Saved WebUI choices are ignored while disabled. |
+
+For new worlds, also choose `TMOD_WORLDSIZE`, `TMOD_DIFFICULTY`, `TMOD_WORLDEVIL`, and `TMOD_WORLDSEED`; these do not alter an existing world. These settings are deployment choices, not mandatory nonempty variables. See the [installation example](Getting-Started#install-without-the-webui) for a copyable starting point.
+
+Apply `.env` changes with `docker compose up -d`, then check the selected world, mods, and readiness in the logs. Saved WebUI files are retained; enabling web-managed mode again makes those saved values take precedence again, including intentionally empty values. Review them before returning to web mode.
 
 ## Change the game password
 
 In web mode, open **Configuration → Server configuration → Server password** and choose **Change password** or **Remove password**. Enter a new value when changing it, then **Save staged settings**, review the saved draft, and **Review & apply**. Applying restarts the game and disconnects players. **Keep existing password** leaves any saved password draft unchanged.
 
-The password is hidden and is never returned by the settings API. A saved dashboard password, including an empty value, overrides `TMOD_PASS` and `TMOD_PASS_FILE` on later starts. Removing the password lets players join without one. This does not change the dashboard admin token. In env mode, manage the password through the environment or mounted password file; custom configurations supply it in their own file.
+The password is hidden and is never returned by the settings API. In web-managed mode, a saved dashboard password, including an empty value, overrides `TMOD_PASS` and `TMOD_PASS_FILE` on later starts. Removing the password lets players join without one. This does not change the dashboard admin token. In env mode, manage the password through the environment or mounted password file; custom configurations supply it in their own file.
 
 [![Server password section showing the change-password option and a hidden new value](images/dashboard-password.png)](images/dashboard-password.png)
 
@@ -31,9 +51,9 @@ The password is hidden and is never returned by the settings API. A saved dashbo
 
 ## Custom server configuration
 
-Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional mount from the [full Compose template](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration and `TMOD_CONFIG_SOURCE=web` cannot be combined; startup fails with that combination.** The dashboard can remain enabled for monitoring and other available controls.
+Set `TMOD_USECONFIGFILE=Yes` with `TMOD_CONFIG_SOURCE=env` and add the optional mount from the [full Compose template](https://github.com/Crosis47/tmodloader/blob/master/docker-compose.yml) for `customconfig.txt` at `/terraria-server/customconfig.txt`. **Custom configuration cannot be combined with active web-managed mode.** With the WebUI disabled, 3.7.3 uses environment-managed mode even if a stale source value says web. The dashboard can remain enabled for monitoring and other available controls.
 
-The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_HOST_PORT` with the supplied Compose file, which passes that value to the game as `TMOD_PORT`. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
+The custom file supplies native game settings instead of the generated configuration. Put its game password and world selection in that file; `TMOD_PASS` and `TMOD_PASS_FILE` are used by generated configuration. Its listening port must match `TMOD_PORT` with the supplied Compose file. Use generated configuration for dashboard-managed settings, world switching, and playthrough loading.
 
 ## Scheduling
 
@@ -53,7 +73,7 @@ Autosave defaults to every 10 minutes. Its message can be empty for silent saves
 
 ## Defaults reference
 
-These defaults reflect the **3.7.2** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.7.3** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 
@@ -62,10 +82,10 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | Setting | Default | Purpose |
 | --- | --- | --- |
 | `TMOD_WEB_ENABLED` | `1` | 1 enables the dashboard and first-run admin setup; 0 disables both. |
-| `TMOD_CONFIG_SOURCE` | `web` | Template default: saved dashboard settings. Set env for environment-managed settings; env is also the fallback if omitted. |
-| `TMOD_WEB_PORT` | `8080` | Dashboard listener inside the container, from 1 to 65535. Managed outside the dashboard; recreate after changing it and update the mapping. |
-| `TMOD_HEALTH_START_PERIOD` | `60s` | Supplied Compose startup grace period. Use 30m for slow headless first-start downloads or world generation. |
-| `TMOD_WEB_HOST_PORT` | `8080` | Dashboard port published on the Docker host for LAN access by supplied Compose. |
+| `TMOD_CONFIG_SOURCE` | `web` | Optional compatibility override, no longer in the template. Omitted means web when the WebUI is enabled; disabled WebUI always uses env. Explicit env keeps an enabled dashboard monitoring-only. |
+| `TMOD_WEB_PORT` | `8080` | Dashboard listener and published port in current Compose, from 1 to 65535. Recreate after changing it. |
+| `TMOD_HEALTH_START_PERIOD` | `60s` | Supplied Compose startup grace period. Increase only when measured startup time requires it. |
+| `TMOD_WEB_HOST_PORT` | `8080` | Compatibility fallback used only when TMOD_WEB_PORT is unset or empty in current Compose; not in the recommended template. |
 | `TMOD_WEB_ORIGIN` | *(empty)* | Automatically accept the server IP or localhost with its browser port. For a hostname or reverse proxy, set the exact origin, including scheme and non-default port. |
 | `TMOD_WEB_TRUSTED_PROXY` | *(empty)* | Optional single proxy IP as seen by the container. That proxy must overwrite X-Forwarded-For with one client IP, set X-Forwarded-Proto to http or https, and preserve Host. No wildcard or proxy chain. |
 | `TMOD_WEB_TOKEN_FILE` | *(empty)* | Optional path inside the container to an existing Argon2id admin hash file. |
@@ -75,7 +95,8 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TMOD_HOST_PORT` | `7777` | Supplied Compose uses this for both the published TCP game port and internal listener, passing it as TMOD_PORT. |
+| `TMOD_PORT` | `7777` | Game listener and published TCP port in current Compose. |
+| `TMOD_HOST_PORT` | `7777` | Compatibility fallback when TMOD_PORT is unset or empty; not in the recommended template. |
 | `TMOD_USECONFIGFILE` | `No` | Yes uses the mounted customconfig.txt; No uses generated server configuration. |
 | `TMOD_MOTD` | `A tModLoader server powered by Docker!` | Message displayed to players when they join the server. |
 | `TMOD_PASS` | *(empty)* | Initial game password; empty or N/A disables it. Saved web passwords take precedence. Separate from the admin token. |
@@ -83,7 +104,7 @@ For usage details, see [Networking and access](Networking-and-Access), [Worlds a
 | `TMOD_MAXPLAYERS` | `8` | Maximum simultaneous players allowed, from 1 to 255. |
 | `TMOD_LANGUAGE` | `en-US` | Language code for server messages, such as en-US. |
 
-`TMOD_PORT` remains supported for the internal game listener (image default `7777`) with custom or older Compose mappings. The current template omits it from `.env` because Compose sets it from `TMOD_HOST_PORT`; a separate `.env` value does not override that explicit mapping.
+Recommended `TMOD_PORT` and `TMOD_WEB_PORT` values take precedence over the old host-port names. Older or custom Compose files may still publish a different host port; inspect the actual mapping when upgrading.
 
 ## World selection and generation
 

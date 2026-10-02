@@ -15,7 +15,7 @@ Use dashboard Overview and **Backups & recovery** for health, pending changes, a
 
 From 3.7.0, Docker's container probe accepts pending admin setup while the dashboard responds. After setup, both dashboard availability and game readiness are required. With the dashboard disabled, it checks the game directly. The game probe checks the process, startup log, and TCP listener without opening player connections. A healthy container waiting for setup is not yet a playable server.
 
-The default startup grace period is 60 seconds, with checks every 30 seconds and three retries. For slow headless first-start downloads or world generation, set `TMOD_HEALTH_START_PERIOD=30m` in `.env` with the current Compose template and recreate the container. An older Compose file needs the matching `healthcheck.start_period` override. Increasing the grace period does not fix persistent startup errors; inspect the logs. Docker's `restart: unless-stopped` policy does not by itself restart a running container solely because its health status becomes unhealthy.
+The default startup grace period is 60 seconds, with checks every 30 seconds and three retries. Keep `TMOD_HEALTH_START_PERIOD=60s` by default. If measured startup time exceeds the grace period, increase it as needed in `.env` with the current Compose template and recreate the container. An older Compose file needs the matching `healthcheck.start_period` override. Increasing the grace period does not fix persistent startup errors; inspect the logs. Docker's `restart: unless-stopped` policy does not by itself restart a running container solely because its health status becomes unhealthy.
 
 For an unhealthy game, correct the logged cause and review **Restart now** on Overview. **View game controls** in Backups & recovery opens the same controls. Interrupted restores and active operations still prevent conflicting work.
 
@@ -33,8 +33,8 @@ Version 3.7.2 also includes a server-only TCP listener lifecycle fix for the lis
 | Dashboard requests fail after changing its URL | Ensure `TMOD_WEB_ORIGIN` matches the exact browser origin and recreate the container after changing `.env`. |
 | First-run submission is disabled or the setup code is rejected | Complete all fields, use an 8–256 character non-whitespace ASCII token, and make both token entries match. Check the current one-time code in the container logs. |
 | Settings cannot be edited or a selection cannot load | Check `TMOD_CONFIG_SOURCE=web`. Custom configuration mode also restricts world/playthrough operations. |
-| Startup reports invalid web-managed configuration with a custom file | `TMOD_USECONFIGFILE=Yes` requires `TMOD_CONFIG_SOURCE=env`. Use generated configuration if you want web-managed settings. |
-| An `.env` change does not change saved web settings | Web mode preserves saved values over matching environment values. Edit and apply those settings in the dashboard. |
+| Startup reports invalid web-managed configuration with a custom file | `TMOD_USECONFIGFILE=Yes` requires environment-managed settings: disable WebUI on 3.7.3, or explicitly set `TMOD_CONFIG_SOURCE=env`. Use generated configuration if you want web-managed settings. |
+| An `.env` change does not change saved web settings | Enabled web-managed mode preserves saved values. Edit and apply them in the dashboard. With WebUI disabled, 3.7.3 ignores saved settings and passwords; 3.7.2 also needs explicit TMOD_CONFIG_SOURCE=env. |
 | Saved settings do not affect the running game | Review and apply the draft, then wait for confirmed healthy startup. |
 | World evil, size, or seed appears unchanged | Generation settings only affect new worlds. Choose an unused world name. |
 | Workshop search asks for a key | Search needs a Steam API key validated on Workshop or supplied through a mounted file; URL/ID lookup does not. See [Mods and Workshop](Mods-and-Workshop). |
