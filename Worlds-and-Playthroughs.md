@@ -8,7 +8,7 @@ In web mode, open **Worlds**. Choose **New World** to open the creation dialog, 
 
 [![Worlds page with expanded saved-world metadata, uptime, Journey actions, and draft controls](images/dashboard-worlds.png)](images/dashboard-worlds.png)
 
-*Select a world name to expand its details. This September 26 screenshot shows the 3.6.0 interface with demonstration world metadata, uptime, and unused-world deletion controls. Select any screenshot to view full size.*
+*Select a world name to expand its details. This October 2 screenshot shows the 3.7.5 interface with demonstration world metadata, uptime, and unused-world deletion controls. Select any screenshot to view full size.*
 
 ## Saved-world details and uptime
 

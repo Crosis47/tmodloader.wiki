@@ -29,7 +29,7 @@ Version 3.7.2 also includes a server-only TCP listener lifecycle fix for the lis
 | Admin token is forgotten | Use the host-terminal reset procedure in [Web dashboard](Web-Dashboard#replace-a-forgotten-admin-token). |
 | Dashboard unavailable from another computer | Current Compose publishes the dashboard for LAN access. Check the host IP, published port, firewall, and whether an older Compose file still binds only to localhost. See [Networking and access](Networking-and-Access). |
 | Dashboard says HTTPS is required | HTTP only accepts RFC 1918 or loopback source addresses. Use HTTPS for other sources, including VPN ranges outside RFC 1918. |
-| Proxy requests or forwarded headers are rejected | Configure one exact `TMOD_WEB_TRUSTED_PROXY` IP as seen by the container; the proxy must overwrite the client-IP/protocol headers and preserve Host. |
+| Proxy requests or forwarded headers are rejected | Configure `TMOD_WEB_TRUSTED_PROXY` with the proxy IP or, on 3.7.4+, its resolvable service name/network alias as seen by the container. DNS failures reject forwarded headers; the proxy must overwrite the client-IP/protocol headers and preserve Host. |
 | Dashboard requests fail after changing its URL | Ensure `TMOD_WEB_ORIGIN` matches the exact browser origin and recreate the container after changing `.env`. |
 | First-run submission is disabled or the setup code is rejected | Complete all fields, use an 8–256 character non-whitespace ASCII token, and make both token entries match. Check the current one-time code in the container logs. |
 | Settings cannot be edited or a selection cannot load | Check `TMOD_CONFIG_SOURCE=web`. Custom configuration mode also restricts world/playthrough operations. |

@@ -2,7 +2,7 @@
 
 [![Steam Workshop running selection with Calamity Mod, Magic Storage, and Recipe Browser artwork and selection controls](images/dashboard-workshop.png)](images/dashboard-workshop.png)
 
-*The 3.7.2 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured October 1. No live authenticated search was performed. Select the image to view full size.*
+*The 3.7.5 Workshop interface with a demonstration running selection and real public Steam titles and artwork, captured October 2. No live authenticated search was performed. Select the image to view full size.*
 
 **Show current mods** displays the running selection without reloading the Configuration editor. Since 3.7.2 its status message clears when you leave Workshop, and late lookup messages stay on that page.
 
@@ -63,20 +63,22 @@ Open **Mod configs**, choose an existing file, then **Open / Reload**. Files app
 
 Edit the UTF-8 content, use **Check syntax**, and choose **Save file**. JSON, YAML, TOML, INI, and XML receive syntax checks; other extensions use text mode. Valid syntax does not guarantee that a mod accepts the values. Saves write directly to disk, separately from the settings draft, and use atomic writes with stale-file protection. If the file changed since loading, reload and reconcile your edits before saving again.
 
+The editor supports files up to **4 MiB** in 3.7.5. Above 262,144 characters (about 256 KiB for ASCII text), syntax highlighting is disabled to keep editing responsive; editing and **Check syntax** remain available. For files above 4 MiB, stop the game, edit the file directly in the mounted `tModLoader/ModConfigs` storage, then restart it.
+
 Restart the server to ensure mods load the new values. Keep a backup before editing; cancelling a settings draft does not undo these file saves. Configuration changes are blocked during active administration or backup operations.
 
 [![Mod configs page editing a nested example JSON file with a successful syntax check](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
 
-*The 3.6.0 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
+*The 3.7.5 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
 
 ## Download behavior
 
-| Setting | Default | Meaning |
-| --- | --- | --- |
-| `TMOD_MOD_OFFLINE_POLICY` | `use-cache` | Allow available cached mods when Steam cannot be reached |
-| `TMOD_DOWNLOAD_RETRIES` | `3` | Download attempts for transient failures |
-| `TMOD_DOWNLOAD_RETRY_DELAY` | `10` | Seconds between attempts |
-| `TMOD_COLLECTION_MAX_ITEMS` | `1000` | Maximum expanded collection items |
+| Setting | Default | Meaning | WebUI only? |
+| --- | --- | --- | --- |
+| `TMOD_MOD_OFFLINE_POLICY` | `use-cache` | Allow available cached mods when Steam cannot be reached | No |
+| `TMOD_DOWNLOAD_RETRIES` | `3` | Download attempts for transient failures | No |
+| `TMOD_DOWNLOAD_RETRY_DELAY` | `10` | Seconds between attempts | No |
+| `TMOD_COLLECTION_MAX_ITEMS` | `1000` | Maximum expanded collection items | No |
 
 Use `strict` for the offline policy to fail startup when required update/download checks fail. Cache mode cannot supply a mod that has never been downloaded successfully.
 

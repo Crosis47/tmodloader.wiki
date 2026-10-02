@@ -14,7 +14,7 @@ Remote access is covered in [Networking and access](Networking-and-Access).
 
 [![Server overview showing health, world, players, and recovery status](images/dashboard-overview.png)](images/dashboard-overview.png)
 
-*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This October 1 screenshot shows the 3.7.2 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
+*Overview brings game health, the active world, connected players, and pending recovery or settings activity together. This October 2 screenshot shows the 3.7.5 interface, including runtime update and checkpoint controls, with demonstration server data. Select it to view full size.*
 
 ## Appearance
 
@@ -22,7 +22,7 @@ Use the header's sun/moon switch for light or dark mode and **Theme** for Slate 
 
 [![Server Overview with Forest colors and light mode](images/dashboard-theme-light.png)](images/dashboard-theme-light.png)
 
-*The 3.6.0 interface in Forest light mode, captured September 26 with demonstration data. Select it to view full size.*
+*The 3.7.5 interface in Forest light mode, captured October 2 with demonstration data. Select it to view full size.*
 
 ## Save and restart controls
 
@@ -86,7 +86,7 @@ The optional **Announce new tModLoader versions in game chat** setting saves imm
 
 [![Container update notice showing installed and available versions and a release-notes link](images/dashboard-container-update.png)](images/dashboard-container-update.png)
 
-*The 3.6.0 notification interface with simulated installed/available versions. This illustrates the notice, not a live update check. Select it to view full size.*
+*The 3.7.5 notification interface with simulated installed/available versions. This illustrates the notice, not a live update check. Select it to view full size.*
 
 ## Player history and address bans
 
@@ -102,7 +102,7 @@ World history follows the world's internal GUID across switches and file renames
 
 [![Players page showing server and world history, observed addresses, and per-address ban controls](images/dashboard-players.png)](images/dashboard-players.png)
 
-*The 3.6.0 Players interface with fictional characters and documentation-only addresses. No live player query or moderation action was performed. Select it to view full size.*
+*The 3.7.5 Players interface with fictional characters and documentation-only addresses. No live player query or moderation action was performed. Select it to view full size.*
 
 ## Player and console actions
 

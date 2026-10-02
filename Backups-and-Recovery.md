@@ -8,7 +8,7 @@ Open **Backups & recovery** in the dashboard and request a backup. Follow its st
 
 [![Backups and recovery page with expanded archive contents, provenance, and runtime compatibility](images/dashboard-backups.png)](images/dashboard-backups.png)
 
-*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This October 1 screenshot shows the 3.7.2 interface with a demonstration archive. Select it to view full size.*
+*Use **Back up now** to create an archive. Expand an archive for details and use **Inspect & verify** to check its contents. This October 2 screenshot shows the 3.7.5 interface with a demonstration archive. Select it to view full size.*
 
 From the Docker host:
 
@@ -24,12 +24,12 @@ Each backup is a bundle directory containing `manifest.json` and `data.tar.gz`. 
 
 ## Schedule and retention
 
-| Setting | Default | Meaning |
-| --- | --- | --- |
-| `TMOD_BACKUP_INTERVAL` | `0` | Minutes between backups in interval mode; `0` disables that mode |
-| `TMOD_BACKUP_KEEP` | `7` | Verified backup bundles retained for this data directory and current build |
-| `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Minimum available space in MiB before beginning a backup |
-| `TMOD_AUTOSAVE_INTERVAL` | `10` | Minutes between live saves; `0` disables scheduled autosaves |
+| Setting | Default | Meaning | WebUI only? |
+| --- | --- | --- | --- |
+| `TMOD_BACKUP_INTERVAL` | `0` | Minutes between backups in interval mode; `0` disables that mode | No |
+| `TMOD_BACKUP_KEEP` | `7` | Verified backup bundles retained for this data directory and current build | No |
+| `TMOD_BACKUP_MIN_FREE_MB` | `1024` | Minimum available space in MiB before beginning a backup | No |
+| `TMOD_AUTOSAVE_INTERVAL` | `10` | Minutes between live saves; `0` disables scheduled autosaves | No |
 
 Open **Configuration → Scheduling → Backup scheduling & retention** to choose an interval, every X days, or a daily, weekly, or monthly calendar schedule. Save, review, and apply the settings. The Backups page reports the next planned backup; automatic work waits for game health and other operations. See [Scheduling](Configuration#scheduling) for timezone and calendar rules and the full settings reference.
 

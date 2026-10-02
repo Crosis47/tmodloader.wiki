@@ -2,9 +2,9 @@
 
 ## Game connections
 
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `TMOD_PORT` | `7777` | Published and internal game port with current Compose |
+| Setting | Default | Purpose | WebUI only? |
+| --- | --- | --- | --- |
+| `TMOD_PORT` | `7777` | Published and internal game port with current Compose | No |
 
 The 3.7.3 Compose template uses `TMOD_PORT` for both the listener and published game port. `TMOD_HOST_PORT` is a compatibility fallback only when the recommended value is unset or empty. Older or custom mappings with separate ports remain supported. For internet connections, forward the host port on the router and allow it through the host firewall. Players connect to the Docker host's reachable address, not the container's internal address.
 
@@ -36,7 +36,16 @@ Keep that connection open and browse to the same localhost URL. Leave `TMOD_WEB_
 
 ### HTTPS reverse proxy
 
-Set `TMOD_WEB_ORIGIN` to the exact HTTPS browser origin, including any non-default port. Set `TMOD_WEB_TRUSTED_PROXY` to the single proxy IP as seen by the container. The proxy must preserve the browser's `Host` header, overwrite `X-Forwarded-For` with one original client IP, and set `X-Forwarded-Proto` to `https` for HTTPS requests. Wildcards and multi-hop forwarded-address chains are not supported. Forwarded headers from an untrusted peer are rejected.
+Set `TMOD_WEB_ORIGIN` to the exact HTTPS browser origin, including any non-default port. Set `TMOD_WEB_TRUSTED_PROXY` to the proxy IP, service name, or network alias as seen by the container (service names and aliases require 3.7.4 or newer). Names are resolved for each request; the connecting peer must match a resolved address. If DNS resolution fails, forwarded headers are rejected. The proxy must preserve the browser's `Host` header, overwrite `X-Forwarded-For` with one original client IP, and set `X-Forwarded-Proto` to `https` for HTTPS requests. Wildcards and multi-hop forwarded-address chains are not supported. Forwarded headers from an untrusted peer are rejected.
+
+For a proxy service named `caddy` on the same Docker network, for example:
+
+```dotenv
+TMOD_WEB_ORIGIN=https://terraria.example.com
+TMOD_WEB_TRUSTED_PROXY=caddy
+```
+
+Replace the example origin and service name with your own. The name must resolve inside the tModLoader container.
 
 Keep the backend reachable only by the intended proxy or local clients. A proxy in another container needs an explicitly configured network path to the dashboard; its own localhost is not the Docker host. Recreate the container after changing these settings.
 
