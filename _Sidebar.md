@@ -2,6 +2,8 @@
 
 - [Home](Home)
 - [Getting started](Getting-Started)
+- [Unraid](Unraid)
+- [TrueNAS](TrueNAS)
 - [Configuration](Configuration)
 - [Web dashboard](Web-Dashboard)
 - [Worlds and playthroughs](Worlds-and-Playthroughs)

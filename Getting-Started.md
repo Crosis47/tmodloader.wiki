@@ -1,5 +1,7 @@
 # Getting started
 
+Installing from an app catalog? Follow the [Unraid guide](Unraid) or [TrueNAS guide](TrueNAS) for platform-specific ports, storage, setup, and updates. The instructions below deploy a separate server with Docker Compose.
+
 ## Requirements
 
 - Docker Engine with Compose, or Docker Desktop using Linux containers.

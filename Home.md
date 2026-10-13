@@ -20,6 +20,8 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 | Guide | What you will find |
 | --- | --- |
 | [Getting started](Getting-Started) | Docker deployment, first-run setup, and joining |
+| [Unraid](Unraid) | Community Applications setup, fixed internal ports, ownership, and updates |
+| [TrueNAS](TrueNAS) | Community app defaults, storage, port modes, and catalog updates |
 | [Configuration](Configuration) | Environment settings, web mode, and defaults |
 | [Web dashboard](Web-Dashboard) | Admin access, staged changes, players, and console |
 | [Worlds and playthroughs](Worlds-and-Playthroughs) | World creation, switching, and saved selections |
