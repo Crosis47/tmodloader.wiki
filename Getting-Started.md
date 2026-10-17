@@ -81,7 +81,7 @@ With the WebUI enabled, saved settings take precedence by default. Explicit `TMO
 
 ### Install without the WebUI
 
-For 3.7.3, `TMOD_WEB_ENABLED=0` is the required switch. Include `TMOD_CONFIG_SOURCE=env` as shown below for compatibility with older 3.7.2 deployments. Replace the starter `.env` above with this example and customize your world, mods, and password:
+For 3.7.3 and later, `TMOD_WEB_ENABLED=0` is the required switch. Include `TMOD_CONFIG_SOURCE=env` as shown below for compatibility with older 3.7.2 deployments. Replace the starter `.env` above with this example and customize your world, mods, and password:
 
 ```dotenv
 TMOD_WEB_ENABLED=0
@@ -101,7 +101,7 @@ TMOD_BACKUP_INTERVAL=0
 TMOD_BACKUP_KEEP=7
 ```
 
-Only the mode switch is required on 3.7.3; the other entries make the intended deployment explicit. This example selects no Workshop mods, no game password, and no scheduled backups. Before reusing existing data, replace `Docker` with the existing world name and supply the intended mod selection and password. Do not expect previously saved WebUI values to carry over while the WebUI is disabled. See [required environment settings](Configuration#required-environment-variables-without-the-webui).
+Only the mode switch is required on 3.7.3 and later; the other entries make the intended deployment explicit. This example selects no Workshop mods, no game password, and no scheduled backups. Before reusing existing data, replace `Docker` with the existing world name and supply the intended mod selection and password. Do not expect previously saved WebUI values to carry over while the WebUI is disabled. See [required environment settings](Configuration#required-environment-variables-without-the-webui).
 
 No dashboard setup is needed. You can remove the dashboard port mapping from Compose. Follow the startup commands below and check game readiness in the logs. Keep the 60-second health grace period unless measured startup time warrants a longer one. Re-enabling web-managed mode restores saved WebUI precedence, so review those saved settings first.
 

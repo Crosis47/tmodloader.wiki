@@ -64,4 +64,4 @@ Loading requires web-managed settings and is unavailable when using a custom ser
 
 Applying a playthrough with different Journey permissions records that snapshot as the selected world's override; server defaults remain unchanged.
 
-Playthroughs do not archive world files or pin downloaded mod versions. A [mod profile](Mods-and-Workshop) saves only mod selections. Keep [backups](Backups-and-Recovery) before changing the mods used by a world.
+Playthroughs do not archive world files or pin downloaded mod versions. A [mod profile](Mods-and-Workshop#mod-profiles) saves a mod selection and, in 3.8.0, optional configuration-file snapshots. Playthroughs do not capture those config snapshots; save and load them through Mod profiles when needed. Keep [backups](Backups-and-Recovery) before changing the mods used by a world.

@@ -25,7 +25,7 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 | [Configuration](Configuration) | Environment settings, web mode, and defaults |
 | [Web dashboard](Web-Dashboard) | Admin access, staged changes, players, and console |
 | [Worlds and playthroughs](Worlds-and-Playthroughs) | World creation, switching, and saved selections |
-| [Mods and Workshop](Mods-and-Workshop) | IDs, collections, search, caching, and profiles |
+| [Mods and Workshop](Mods-and-Workshop) | IDs, collections, config editing, profiles, and config snapshots |
 | [Backups and recovery](Backups-and-Recovery) | Scheduling, verification, restore, and recovery |
 | [Networking and access](Networking-and-Access) | Game ports, remote dashboard access, and multiple servers |
 | [Updates and storage](Updates-and-Storage) | Persistent data, image updates, and rollback preparation |
@@ -34,7 +34,7 @@ This wiki documents [Crosis47/tmodloader](https://github.com/Crosis47/tmodloader
 <details>
 <summary>Dashboard gallery</summary>
 
-Eleven screenshots—Overview, Worlds, Backups, Workshop, runtime updates, Players, Configuration, Scheduling, light theme, mod editor, and container-update notice—were refreshed from 3.7.5 source `bf4a776` on October 2, 2026, using demonstration data. Workshop uses real public Steam titles and artwork in an illustrative running selection. The container notice simulates an older installed version. New World, Journey, and restore-review dialogs remain September 16 preview examples. These images do not represent live server tests. Select an image to view full size.
+The editor, mod-profile, support-report, and release-highlight examples are copied from the source repository at the 3.8.0 release commit `ba370c7`; the editor and profile captures show a `vtest` label. Ten other dashboard screenshots—Overview, Worlds, Backups, Workshop, runtime updates, Players, Configuration, Scheduling, light theme, and container-update notice—remain 3.7.5 examples captured October 2, 2026, using demonstration data. Workshop uses real public Steam titles and artwork in an illustrative running selection. The container notice simulates an older installed version. New World, Journey, and restore-review dialogs remain September 16 preview examples. These images do not represent live server tests. Select an image to view full size.
 
 | Server overview | World management | Backups and recovery |
 | :---: | :---: | :---: |
@@ -53,8 +53,13 @@ Eleven screenshots—Overview, Worlds, Backups, Workshop, runtime updates, Playe
 
 | Runtime updates and recovery | Mod configuration editor | Container update notice |
 | :---: | :---: | :---: |
-| [![Runtime update status and checkpoint controls](images/dashboard-runtime-updates.png)](images/dashboard-runtime-updates.png) | [![Mod configuration editor with a nested JSON file](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png) | [![Container update notice with release notes and deployment guidance](images/dashboard-container-update.png)](images/dashboard-container-update.png) |
+| [![Runtime update status and checkpoint controls](images/dashboard-runtime-updates.png)](images/dashboard-runtime-updates.png) | [![Mod configuration editor with search, location filtering, review, and undo controls](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png) | [![Container update notice with release notes and deployment guidance](images/dashboard-container-update.png)](images/dashboard-container-update.png) |
 | [Runtime update guide](Updates-and-Storage#startup-runtime-updates) | [Mod editor guide](Mods-and-Workshop#edit-mod-configuration-files) | [Update notices](Web-Dashboard#update-notices-and-recovery) |
+
+| Mod profile configuration snapshots | Support report | Release highlights |
+| :---: | :---: | :---: |
+| [![Mod profile with selected configuration snapshots](images/dashboard-profile-configs.png)](images/dashboard-profile-configs.png) | [![Support report preview with example redacted errors](images/dashboard-support-report.png)](images/dashboard-support-report.png) | [![Release highlights for container 3.8.0](images/dashboard-whats-new.png)](images/dashboard-whats-new.png) |
+| [Profile guide](Mods-and-Workshop#include-configuration-snapshots) | [Support report guide](Troubleshooting#preview-a-support-report) | [Release highlights](Web-Dashboard#release-highlights) |
 
 | Player history | Server password |
 | :---: | :---: |
@@ -70,11 +75,13 @@ Eleven screenshots—Overview, Worlds, Backups, Workshop, runtime updates, Playe
 
 ## Documentation scope
 
-These pages document container version **3.7.5**, checked against source `bf4a776` on October 2, 2026. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default. The 3.7.3 template selects settings management from WebUI enablement and no longer requires `TMOD_CONFIG_SOURCE`; explicit env remains a monitoring-only option. Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
+These pages document container version **3.8.0**, checked against released source `ba370c7` on October 17, 2026. This includes the current publishing policy: `latest` follows stable builds and `preview` follows preview builds; the `stable` image tag is no longer updated. The WebUI is enabled by default. Since 3.7.3, the template selects settings management from WebUI enablement and no longer requires `TMOD_CONFIG_SOURCE`; explicit env remains a monitoring-only option. Compose publishes the dashboard for direct LAN access. First startup without an existing admin credential waits for dashboard setup; set `TMOD_WEB_ENABLED=0` for unattended game-only startup.
 
-See [install without the WebUI](Getting-Started#install-without-the-webui) and [required environment settings](Configuration#required-environment-variables-without-the-webui) for the settings precedence rules and a copyable setup. The main dashboard screenshots were refreshed for 3.7.5; older dialog examples retain their capture labels.
+See [install without the WebUI](Getting-Started#install-without-the-webui) and [required environment settings](Configuration#required-environment-variables-without-the-webui) for the settings precedence rules and a copyable setup. Screenshots retain their capture-version and test-data labels; the gallery includes 3.8.0 repository examples alongside older captures.
 
-Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.7.5 release](https://github.com/Crosis47/tmodloader/releases/tag/3.7.5) for changes and the default runtime channel. The game and native .NET runtime are downloaded into persistent storage on first startup.
+Upgrading an existing deployment? Read [Upgrading existing deployments](Updates-and-Storage#upgrading-existing-deployments) and [Image tags and channels](Updates-and-Storage#image-tags-and-channels). Images and GitHub Releases use matching container-version tags. See the [3.8.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.8.0) for changes and the default runtime channel. The game and native .NET runtime are downloaded into persistent storage on first startup.
+
+Version 3.8.0 adds [config-file discovery, reviewed saves, per-file undo, and conflict recovery](Mods-and-Workshop#edit-mod-configuration-files), optional [configuration snapshots in mod profiles](Mods-and-Workshop#include-configuration-snapshots), [support reports](Troubleshooting#preview-a-support-report), dashboard help links, and [upgrade highlights](Web-Dashboard#release-highlights).
 
 Versions 3.7.4–3.7.5 add [reverse-proxy service names and network aliases](Networking-and-Access#https-reverse-proxy), quieter sequential dashboard polling, and [mod configuration editing up to 4 MiB](Mods-and-Workshop#edit-mod-configuration-files). Routine player refreshes use tracked state; moderation and tracking fallback still query the game.
 

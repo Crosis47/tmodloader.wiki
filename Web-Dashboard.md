@@ -56,8 +56,8 @@ If `TMOD_WEB_TOKEN_FILE` points to an externally mounted read-only hash file, re
 | Configuration | Edit server settings and password, Scheduling, and runtime/log limits in web mode; world creation and Journey controls are on Worlds |
 | Workshop | Look up mods and collections and stage mod selections |
 | Playthroughs | Save and load a world with its mod and world/Journey selections |
-| Mod profiles | Save and load named mod selections |
-| Mod configs | Edit existing mod configuration files, including nested paths, with syntax checks |
+| Mod profiles | Save and load named mod selections with optional configuration snapshots |
+| Mod configs | Find existing mod configs, review saves, restore the previous version, and resolve disk conflicts |
 | Interactive console | Read game output and send server commands |
 
 ## Understand the settings workflow
@@ -72,7 +72,19 @@ In 3.7.3, enabling the WebUI selects web-managed settings by default; saved valu
 
 Applying changes restarts the game and disconnects players. Amber cards identify unsaved edits; blue cards identify saved-but-not-applied settings. The attention banner shows a saved-change reminder only when the saved values differ from the running settings. If another session changed settings, refresh and review the current draft before trying again.
 
-The saved-change review dialog also offers **Cancel Changes** to discard the stored draft. Review the listed differences before cancelling; this does not undo direct mod configuration file saves. Settings changes are unavailable during active administration or backup operations.
+The saved-change review dialog also offers **Cancel Changes** to discard the stored draft. Review the listed differences before cancelling; this also discards staged profile config restoration, but does not undo direct mod configuration file saves. Settings changes are unavailable during active administration or backup operations.
+
+## Help and support reports
+
+The header links to **Wiki**, **Report an issue**, and **Request a feature**. On **Overview → Get help**, choose **Preview support report** to generate a local report with container/runtime versions, enabled mods, and recent errors. Sensitive details are removed before preview; review and edit the report before copying it into the bug report template. Nothing is sent automatically. See [support report instructions and log fallback](Troubleshooting#preview-a-support-report).
+
+## Release highlights
+
+After signing in following a container upgrade, **What’s new** shows release highlights and a **Full release notes** link. Choose **Got it** to dismiss it; dismissal is remembered in persistent storage. Reopen the highlights from **Overview → Get help → What’s new** at any time. This describes the installed container release; notices about a newer available container and tModLoader runtime updates are separate.
+
+[![What’s new dialog showing the four container 3.8.0 release highlights](images/dashboard-whats-new.png)](images/dashboard-whats-new.png)
+
+*A repository-provided 3.8.0 release-highlight example. Select the image to view full size.*
 
 ## Update notices and recovery
 

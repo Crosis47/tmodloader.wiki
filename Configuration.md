@@ -6,7 +6,7 @@ The deployment uses `.env` beside `docker-compose.yml`. The [commented configura
 
 | Configuration | Which settings win |
 | --- | --- |
-| `TMOD_WEB_ENABLED=0` | Environment values and image defaults; saved WebUI settings and passwords are ignored in 3.7.3. |
+| `TMOD_WEB_ENABLED=0` | Environment values and image defaults; saved WebUI settings and passwords are ignored in 3.7.3 and later. |
 | `TMOD_WEB_ENABLED=1`, configuration source omitted or `web` | Saved WebUI values override matching environment values, including empty strings. Environment values seed settings not yet saved. |
 | `TMOD_WEB_ENABLED=1` and explicit `TMOD_CONFIG_SOURCE=env` | Compatibility option for monitoring-only deployments: environment manages game settings and the dashboard cannot edit them. |
 
@@ -16,7 +16,7 @@ After editing `.env` or Compose, run `docker compose up -d`. A plain restart doe
 
 ## Required environment variables without the WebUI
 
-On 3.7.3, the only mode switch required to run without the dashboard is `TMOD_WEB_ENABLED=0`. Saved WebUI settings and the saved game password are ignored, even if an older `.env` still contains `TMOD_CONFIG_SOURCE=web`. No admin token or setup code is required. Unspecified settings use image defaults; they do not inherit your previous dashboard choices.
+On 3.7.3 and later, the only mode switch required to run without the dashboard is `TMOD_WEB_ENABLED=0`. Saved WebUI settings and the saved game password are ignored, even if an older `.env` still contains `TMOD_CONFIG_SOURCE=web`. No admin token or setup code is required. Unspecified settings use image defaults; they do not inherit your previous dashboard choices.
 
 For a configuration that also works on 3.7.2, use both lines:
 
@@ -73,7 +73,7 @@ Autosave defaults to every 10 minutes. Its message can be empty for silent saves
 
 ## Defaults reference
 
-These defaults reflect the **3.7.5** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
+These defaults reflect the **3.8.0** configuration template. An empty value is shown as *(empty)*. `*_FILE` values are paths inside the container and need matching mounts when the file is external.
 
 For usage details, see [Networking and access](Networking-and-Access), [Worlds and playthroughs](Worlds-and-Playthroughs), [Mods and Workshop](Mods-and-Workshop), and [Backups and recovery](Backups-and-Recovery).
 

@@ -44,7 +44,10 @@ Version 3.7.2 also includes a server-only TCP listener lifecycle fix for the lis
 | History ban did not disconnect a player | History bans block future connections. Use Kick under Connected players for an existing session; verify the resulting player state. |
 | Game version changed despite a pinned image | Startup runtime updates default to enabled. An image pin does not pin the selected runtime; review TMOD_AUTO_UPDATE and TMOD_UPDATE_VERSION. |
 | Runtime update rolled back or recovery is queued | Follow the checkpoint status and confirmed recovery controls in Overview. Do not delete recovery material to force startup. Automatic updates remain held after recovery until explicitly resumed. |
-| Mod config save reports a conflict | Reload the file and reconcile edits; another process changed it since it was opened. Syntax validation does not validate a mod's supported settings. |
+| Mod config save reports a conflict | Compare your edits with the latest disk version, then choose disk, keep your draft, or combine edits. Invalid disk JSON needs syntax repair before comparison. See [conflict recovery](Mods-and-Workshop#resolve-a-file-conflict). |
+| Review & save is disabled | Open a file and make a content change; identical content or line-ending changes alone do not enable saving. Resolve syntax errors before saving. |
+| A mod configuration file is missing from the editor | Let the mod generate it, then Refresh files and clear search/location filters. Only existing supported files under tModLoader are offered; saves, logs, installed mods, and tModLoader settings are excluded. |
+| Profile config restoration is blocked | Files must exist and must not have changed since loading the profile. Preserve newer disk edits, generate missing configs with their mods, then reload and review the profile; or load only its Workshop selection. |
 | Workshop key stops working after an admin-token reset | Re-enter and validate the Steam API key on Workshop. |
 | World deletion is unavailable | Running and draft-selected worlds are protected; switch worlds and review or cancel the saved draft first. |
 | Mods fail while Steam is unavailable | Inspect download errors and offline policy. `use-cache` needs existing cached content; `strict` fails required update checks. |
@@ -71,11 +74,23 @@ Set `TMOD_LOG_LEVEL=debug` in the active configuration source and apply the chan
 
 Raw console output is retained at `/data/tModLoader/Logs/container-console.log`, which is `./data/tModLoader/Logs/container-console.log` with the supplied Compose mounts. Dashboard console history also provides retained console runs. Inspect these when the displayed Docker log excerpt omits the failure details.
 
+## Preview a support report
+
+In 3.8.0, open **Overview → Get help → Preview support report**. The report includes container and tModLoader versions, settings mode, enabled mods, and recent error lines. If startup has not completed a confirmed mod load, it distinguishes enabled filenames from confirmed loaded mods. Recent errors are a bounded excerpt, so they may not include the full failure.
+
+Sensitive values and private log details are removed before the preview reaches your browser. Review the editable report and remove any remaining private details, then choose **Copy report**. **Open bug report template** opens the issue form; paste into its optional **Dashboard support report** field and describe what happened. The dashboard does not submit anything automatically. If clipboard access is unavailable, use your device's Copy command on the selected report text.
+
+[![Support report preview with container and runtime versions, an example mod, and redacted errors](images/dashboard-support-report.png)](images/dashboard-support-report.png)
+
+*A repository-provided 3.8.0 preview with demonstration mod and error data. Select the image to view full size.*
+
+If the dashboard is unavailable or your image predates support reports, collect logs using [Start with status and logs](Troubleshooting#start-with-status-and-logs) and the persistent console log described above. Add log excerpts around the failure when the report omits them.
+
 ## Report a problem
 
 Include the image tag or digest, actual selected tModLoader runtime, update/recovery status, host architecture, game readiness/status, relevant logs, configuration mode, and steps that reproduce the issue. Remove passwords, admin/setup tokens, API keys, and other private information before sharing.
 
-[Open an issue](https://github.com/Crosis47/tmodloader/issues). Follow the project's [security reporting instructions](https://github.com/Crosis47/tmodloader/blob/master/SECURITY.md) for vulnerabilities.
+[Open a bug report](https://github.com/Crosis47/tmodloader/issues/new?template=bug_report.yml). Follow the project's [security reporting instructions](https://github.com/Crosis47/tmodloader/blob/master/SECURITY.md) for vulnerabilities.
 
 ## Maintenance schedules and console retention
 

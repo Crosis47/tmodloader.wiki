@@ -6,7 +6,7 @@ The supplied Compose file mounts:
 
 | Host path | Container path | Contents |
 | --- | --- | --- |
-| `./data` | `/data` | Worlds, mods, mod configuration, dashboard settings, player history, cached runtimes, and logs |
+| `./data` | `/data` | Worlds, mods, mod configuration, profiles and config snapshots, per-file undo history, dashboard settings, player history, cached runtimes, and logs |
 | `./backups` | `/backups` | Container backup archives |
 
 Use dedicated writable folders. Startup prepares ownership for the runtime user, including Linux host ownership changes to UID/GID `1000:1000`. The game and dashboard then run as the non-root `tml` user.
@@ -75,6 +75,8 @@ Follow the backup preparation above, then the image update commands below. If st
 
 ### Upgrading existing deployments
 
+Version 3.8.0 adds reviewed config-file saves, undo and conflict recovery, optional config snapshots in mod profiles, support reports, and upgrade highlights. Existing profiles without snapshots continue to load their mod selections. Config snapshots are opt-in and restored only during a reviewed apply/restart; direct editor saves still write immediately after confirmation. See [Mods and Workshop](Mods-and-Workshop) and [support reports](Troubleshooting#preview-a-support-report).
+
 The 3.7.3 update makes environment settings authoritative when WebUI is disabled and ignores saved WebUI passwords. Before switching, copy the intended world, mod selection, password, and schedules into `.env`. Older 3.7.2 deployments still need explicit `TMOD_CONFIG_SOURCE=env`. With WebUI enabled, saved settings win by default in 3.7.3; explicit env remains a monitoring-only exception. See [required environment variables](Configuration#required-environment-variables-without-the-webui).
 
 Updating an image does not replace your Compose file or `.env`. Compare those files with the current templates before adopting new defaults:
@@ -111,12 +113,12 @@ For a controlled deployment, use a numbered image tag or digest in the Compose `
 
 Starting with 3.0.1, GitHub Release tags and numbered Docker image tags match the container version. The tag identifies the container tools. Since 3.5.0, release notes identify the default runtime channel; no game runtime is bundled.
 
-The numbered examples below use [3.7.5](https://github.com/Crosis47/tmodloader/releases/tag/3.7.5), the container version documented by this wiki.
+The numbered examples below use [3.8.0](https://github.com/Crosis47/tmodloader/releases/tag/3.8.0), the container version documented by this wiki.
 
 | Image tag | Selects |
 | --- | --- |
-| `ghcr.io/crosis47/tmodloader:3.7.5` | Numbered stable release 3.7.5 |
-| `ghcr.io/crosis47/tmodloader:3.7.5-preview` | Numbered preview release 3.7.5 |
+| `ghcr.io/crosis47/tmodloader:3.8.0` | Numbered stable release 3.8.0 |
+| `ghcr.io/crosis47/tmodloader:3.8.0-preview` | Numbered preview release 3.8.0 |
 | `ghcr.io/crosis47/tmodloader:latest` | Moving stable-channel alias; supplied Compose default |
 | `ghcr.io/crosis47/tmodloader:preview` | Moving preview-channel alias |
 
@@ -125,17 +127,17 @@ Only `latest` and `preview` are updated as moving channel aliases. The `stable` 
 To select the numbered stable version, set this under the `tmodloader` service in Compose:
 
 ```yaml
-image: ghcr.io/crosis47/tmodloader:3.7.5
+image: ghcr.io/crosis47/tmodloader:3.8.0
 ```
 
 Use the digest listed in the release notes when you need an immutable reference. Container images publish when the container version changes or a workflow is run manually. Upstream releases are handled by the startup runtime updater; scheduled upstream image-release polling has been removed. Do not construct the older combined container/tModLoader tag format for new releases.
 
 ### Docker Hub
 
-The [3.7.5 release](https://github.com/Crosis47/tmodloader/releases/tag/3.7.5) includes Docker Hub publication for AMD64/ARM64; consult its published-image details for completion and digest verification. To select the image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader), replace only the Compose image line:
+The [3.8.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.8.0) includes Docker Hub publication for AMD64/ARM64; consult its published-image details for completion and digest verification. To select the image on [Docker Hub](https://hub.docker.com/r/crosis47/tmodloader), replace only the Compose image line:
 
 ```yaml
-image: crosis47/tmodloader:3.7.5
+image: crosis47/tmodloader:3.8.0
 ```
 
 Keep the same ports, environment file, and persistent mounts. The release records matching tested multi-platform digests for its GHCR and Docker Hub images. Check each release's published-image details for registry availability; do not assume every historical tag was mirrored.
@@ -153,13 +155,13 @@ labels:
 
 The double dollar sign preserves the regex end anchor through Compose interpolation. Review the matching GitHub Release before applying an update.
 
-The [stable 3.7.5 release](https://github.com/Crosis47/tmodloader/releases/tag/3.7.5) installs the newest supported stable tModLoader release on first startup unless an exact supported version is selected. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.7.5-preview) before selecting preview and coordinate client versions with players.
+The [stable 3.8.0 release](https://github.com/Crosis47/tmodloader/releases/tag/3.8.0) installs the newest supported stable tModLoader release on first startup unless an exact supported version is selected. Check the [preview release notes](https://github.com/Crosis47/tmodloader/releases/tag/3.8.0-preview) before selecting preview and coordinate client versions with players.
 
 ## Container and tModLoader versions
 
 The container project has its own version in `VERSION`. Release notes identify the default runtime channel; the `-preview` tag suffix identifies preview builds. Runtime files are installed into persistent storage separately from the image. Check the actual selected runtime in dashboard diagnostics and logs as well as the image version when troubleshooting client compatibility.
 
-This wiki targets container 3.7.5. Consult the release matching your image when a setting or feature differs from these instructions. Screenshots use demonstration data and retain their capture-version labels; eleven main dashboard screenshots were refreshed on October 2. Screenshot values are examples, not evidence of a running deployment.
+This wiki targets container 3.8.0. Consult the release matching your image when a setting or feature differs from these instructions. Screenshots use demonstration data and retain their capture-version labels; the gallery combines 3.8.0 repository examples with older dashboard captures. Screenshot values are examples, not evidence of a running deployment.
 
 ## Recovery after an update
 

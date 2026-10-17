@@ -59,17 +59,27 @@ Staging does not change the running server. Review and apply the draft when read
 
 ## Edit mod configuration files
 
-Open **Mod configs**, choose an existing file, then **Open / Reload**. Files appear after mods generate them under `/data/tModLoader/ModConfigs`; nested folders are supported and grouped by path.
+Open **Mod configs**, use **Find a configuration** to search filenames or folders, filter by **Location**, choose an existing file, then **Open / Reload**. In 3.8.0, discovery includes `/data/tModLoader/ModConfigs` and supported configuration files elsewhere under `/data/tModLoader`, such as `HEROsModDatabase.json` and custom mod folders. Displayed paths are relative to `tModLoader`. Game saves, logs, installed mods, and tModLoader's own settings are excluded. Files appear after their mods generate them; the editor does not create missing files.
 
-Edit the UTF-8 content, use **Check syntax**, and choose **Save file**. JSON, YAML, TOML, INI, and XML receive syntax checks; other extensions use text mode. Valid syntax does not guarantee that a mod accepts the values. Saves write directly to disk, separately from the settings draft, and use atomic writes with stale-file protection. If the file changed since loading, reload and reconcile your edits before saving again.
+Edit the UTF-8 content and use **Check syntax**, then **Review & save** to compare your changes before confirming **Save file**. Review is enabled only when the content has changed; line-ending differences alone do not count as edits. JSON, YAML, TOML, INI, and XML receive syntax checks; other extensions use text mode. JSON must be an object with no duplicate keys. Valid syntax does not guarantee that a mod accepts the values. Saves write directly to disk, separately from the settings draft, and use atomic writes with stale-file protection.
 
-The editor supports files up to **4 MiB** in 3.7.5. Above 262,144 characters (about 256 KiB for ASCII text), syntax highlighting is disabled to keep editing responsive; editing and **Check syntax** remain available. For files above 4 MiB, stop the game, edit the file directly in the mounted `tModLoader/ModConfigs` storage, then restart it.
+The editor supports files up to **4 MiB**. Above 262,144 characters (about 256 KiB for ASCII text), syntax highlighting is disabled to keep editing responsive; editing and **Check syntax** remain available. For files above 4 MiB, stop the game, edit the file directly at its location in the mounted `tModLoader` storage, then restart it.
 
-Restart the server to ensure mods load the new values. Keep a backup before editing; cancelling a settings draft does not undo these file saves. Configuration changes are blocked during active administration or backup operations.
+Stop the game before editing files a mod may rewrite, such as the Hero's Mod database. Start or restart the server afterward to load the new values. Keep a backup before editing; cancelling a settings draft does not undo these file saves. Configuration changes are blocked during active administration or backup operations.
 
-[![Mod configs page editing a nested example JSON file with a successful syntax check](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
+[![Mod configs page with filename search, location filter, reviewed saving, and previous-version controls](images/dashboard-mod-configs.png)](images/dashboard-mod-configs.png)
 
-*The 3.7.5 editor with a fictional ExampleMod configuration and a demonstration validation response. These example fields are not settings for an actual mod. Select the image to view full size.*
+*A repository-provided editor example included with 3.8.0, showing test configuration data and a `vtest` connection label. It illustrates the controls, not a live deployment or actual mod settings. Select the image to view full size.*
+
+### Restore the previous version
+
+Each save that changes a file retains one previous version for that file across container restarts. Choose **Restore previous version**, review the comparison, and confirm **Restore this version** to undo the last save. Restoring also retains the version it replaces. This is per-file undo history, not a full backup or a history of every edit a mod makes.
+
+### Resolve a file conflict
+
+If a mod, another administrator, or a host editor changes the file after you open it, saving stops for comparison. Choose **Discard my edits and use disk version**, **Keep my edits as a new draft**, or **Combine edits with disk changes**. Combined JSON edits offer setting-level choices for conflicts; resolve any remaining conflicts and review the resulting draft before saving.
+
+Both your edited JSON and the current disk JSON must be valid before comparison. If the disk copy is invalid, **Fix disk syntax before comparing** lets you correct it while preserving your draft. **Validate & continue** returns to comparison; corrections are not written until you review and save the final result. Another disk change requires a fresh review.
 
 ## Download behavior
 
@@ -86,6 +96,20 @@ Linux AMD64 uses SteamCMD for Workshop downloads; Linux ARM64 uses native DepotD
 
 ## Mod profiles
 
-Open **Mod profiles** to save a named running or saved-draft mod selection. Load a profile into the draft in web mode, then review and apply it. Review confirmation prompts before replacing or deleting a profile.
+Open **Mod profiles** to save a named running or saved-draft mod selection. Save Workshop changes first; unsaved form edits are not included. An empty selection creates an unmodded profile. Review confirmation prompts before replacing or deleting a profile.
 
-Profiles contain mod selections, not worlds or world settings, and do not pin mod versions. Use [Playthroughs](Worlds-and-Playthroughs) to pair selections with a world and [backups](Backups-and-Recovery) to preserve data before changing a mod pack.
+### Include configuration snapshots
+
+1. Enable **Include selected configuration files** and choose the files to preserve before saving or replacing a profile. Snapshots copy the files currently on disk, regardless of whether the mod selection comes from the running game or saved draft.
+2. When loading that profile in web mode, choose whether to **Restore saved configs**. Leaving this unchecked loads only its Workshop selection.
+3. Choose **Load profile**, then **Review draft & restart**. Review all saved changes, including the configuration files to restore. Loading alone does not write the snapshots; they are restored after the game stops during the confirmed apply operation.
+
+Snapshot files must still exist when loading. If a file is missing, let its mod generate it first. If a file changes on disk after staging, restoration is blocked; review the newer edits, load the profile again, and review before applying. Restored files retain their replaced versions in the editor's per-file undo history. **Cancel Changes** discards staged snapshot restoration along with the settings draft.
+
+Select up to **64 files** totaling **16 MiB per profile**, within the editor's **4 MiB per-file** limit. Shared profile storage is limited to **32 MiB** and **50 profiles**. Snapshots can contain private mod settings and persist in your data storage; protect that storage accordingly.
+
+[![Mod profiles page with selected configuration snapshots and restore-on-load controls](images/dashboard-profile-configs.png)](images/dashboard-profile-configs.png)
+
+*A repository-provided profile example included with 3.8.0, using test files and a `vtest` connection label. Select the image to view full size.*
+
+Profiles contain mod selections and optional config snapshots, not worlds or world settings, and do not pin mod versions. Collections can change on Steam. Use [Playthroughs](Worlds-and-Playthroughs) to pair selections with a world and [backups](Backups-and-Recovery) to preserve data before changing a mod pack.
